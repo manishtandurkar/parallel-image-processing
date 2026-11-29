@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PAGP Benchmark Results</title><style>
+:root { --bg: #f6f7f9; --panel: #ffffff; --fg: #15181d; --muted: #5b6270; --line: #dfe2e8;
+  --accent: #2a78d6; --ok: #1a8a5a; --bad: #c2410c; color-scheme: light; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #111317; --panel: #1a1d23; --fg: #e8eaee; --muted: #9aa1ad; --line: #2c3038;
+    --accent: #5b9cf0; --ok: #4cc38a; --bad: #f08a4b; color-scheme: dark; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg);
+  font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif; }
+main { max-width: 1180px; margin: 0 auto; padding: 32px max(16px, 3vw) 56px;
+  display: flex; flex-direction: column; gap: 36px; }
+h1 { font-size: 30px; line-height: 1.2; margin: 0 0 8px; font-weight: 650; letter-spacing: -0.01em; }
+h2 { font-size: 19px; margin: 0; font-weight: 600; }
+.lede { margin: 0; max-width: 75ch; font-size: 16px; }
+.sub, figcaption, .note { color: var(--muted); font-size: 13px; margin: 0; max-width: 90ch; }
+section { display: flex; flex-direction: column; gap: 14px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px;
+  margin: 0; min-width: 0; }
+.tile { display: flex; flex-direction: column; gap: 4px; }
+.tile .label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.tile .num { font-size: 32px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.15; }
+.tile .foot { font-size: 13px; color: var(--muted); }
+.ok { color: var(--ok); }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { padding: 8px 12px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+thead th { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.04em; }
+td.slow { color: var(--bad); }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 16px; }
+figure img { width: 100%; height: auto; display: block; border-radius: 6px; background: #fcfcfb; }
+figcaption { margin-top: 10px; }
+.samples img { min-width: 640px; }
+.samples { overflow-x: auto; }
+footer { color: var(--muted); font-size: 12px; }
+code { font-size: 0.92em; }
+</style></head>
+<body><main>
+<header>
+  <h1>PAGP Benchmark Results</h1>
+  <p class="lede">For the full pipeline (grayscale, blur, Sobel) on a 4096×4096 image, the best CPU
+  speedup over sequential is <b>OpenMP (10 threads)</b> at <b>4.54×</b>. On the T4 GPU, copying
+  the image to and from the GPU takes <b>88.8%</b> of the 16384² pipeline's
+  end-to-end time; pinned host memory makes that pipeline <b>2.31×</b> faster end to end.</p>
+  <p class="sub">CPU: Apple M5 MacBook (4 performance + 6 efficiency cores). GPU: Google Colab Tesla T4.
+  Speedups compare each backend with the sequential run in the same result file. Raw times are not
+  compared across the two machines.</p>
+</header>
+
+<section aria-label="Pipeline speedup at 4096 squared">
+  <h2>Pipeline speedup over sequential, 4096×4096</h2>
+  <div class="tiles"><div class="card tile"><span class="label">Auto-vectorized</span><span class="num">2.10×</span><span class="foot">1 core, compiler SIMD</span></div><div class="card tile"><span class="label">NEON SIMD</span><span class="num">2.61×</span><span class="foot">1 core, 16 pixels per instruction</span></div><div class="card tile"><span class="label">OpenMP</span><span class="num">4.54×</span><span class="foot">10 threads, static schedule</span></div><div class="card tile"><span class="label">MPI</span><span class="num">2.96×</span><span class="foot">10 ranks, overlapped halo exchange</span></div><div class="card tile"><span class="label">Correctness</span><span class="num">872</span><span class="foot">result rows, largest pixel difference vs sequential: <b class="ok">0</b></span></div></div>
+</section>
+
+<section>
+  <h2>Speedup by filter, 4096×4096 (Mac M5)</h2>
+  <p class="note">Darker cells are larger speedups; red cells are slower than sequential. Gray is
+  memory-bound: the sequential version is already auto-vectorized, so SIMD adds nothing and MPI loses
+  to communication.</p>
+  <div class="card tablewrap"><table>
+    <thead><tr><th>Filter</th><th>Sequential (ms)</th><th>Auto-vectorized</th><th>NEON SIMD</th>
+    <th>OpenMP, 10 threads</th><th>MPI, 10 ranks</th></tr></thead>
+    <tbody><tr><td>gray</td><td>4.53</td><td class="slow">0.80×</td><td style="background: color-mix(in srgb, var(--accent) 0%, transparent)">1.01×</td><td style="background: color-mix(in srgb, var(--accent) 45%, transparent)">5.67×</td><td class="slow">0.38×</td></tr><tr><td>blur2d</td><td>76.60</td><td style="background: color-mix(in srgb, var(--accent) 13%, transparent)">2.32×</td><td style="background: color-mix(in srgb, var(--accent) 15%, transparent)">2.60×</td><td style="background: color-mix(in srgb, var(--accent) 35%, transparent)">4.60×</td><td style="background: color-mix(in srgb, var(--accent) 18%, transparent)">2.89×</td></tr><tr><td>blur_sep</td><td>20.52</td><td style="background: color-mix(in srgb, var(--accent) 8%, transparent)">1.78×</td><td style="background: color-mix(in srgb, var(--accent) 12%, transparent)">2.29×</td><td style="background: color-mix(in srgb, var(--accent) 35%, transparent)">4.67×</td><td style="background: color-mix(in srgb, var(--accent) 8%, transparent)">1.87×</td></tr><tr><td>sobel</td><td>19.57</td><td style="background: color-mix(in srgb, var(--accent) 19%, transparent)">2.95×</td><td style="background: color-mix(in srgb, var(--accent) 39%, transparent)">5.05×</td><td style="background: color-mix(in srgb, var(--accent) 37%, transparent)">4.87×</td><td style="background: color-mix(in srgb, var(--accent) 6%, transparent)">1.67×</td></tr><tr><td>pipeline</td><td>43.57</td><td style="background: color-mix(in srgb, var(--accent) 11%, transparent)">2.10×</td><td style="background: color-mix(in srgb, var(--accent) 15%, transparent)">2.61×</td><td style="background: color-mix(in srgb, var(--accent) 34%, transparent)">4.54×</td><td style="background: color-mix(in srgb, var(--accent) 19%, transparent)">2.96×</td></tr><tr><td>fused</td><td>45.28</td><td style="background: color-mix(in srgb, var(--accent) 12%, transparent)">2.21×</td><td style="background: color-mix(in srgb, var(--accent) 17%, transparent)">2.79×</td><td style="background: color-mix(in srgb, var(--accent) 38%, transparent)">4.96×</td><td style="background: color-mix(in srgb, var(--accent) 17%, transparent)">2.80×</td></tr></tbody></table></div>
+</section>
+
+<section>
+  <h2>Scaling on the CPU (7680×4320)</h2>
+  <div class="grid2">
+    <figure class="card"><img src="figs/mac-m5/strong_speedup_7680x4320.png" alt="OpenMP strong scaling speedup by thread count" loading="lazy"><figcaption>OpenMP: speedup flattens after 4 threads because threads 5 to 10 run on slower efficiency cores; dynamic and guided schedules balance that better than static.</figcaption></figure>
+    <figure class="card"><img src="figs/mac-m5/mpi_strong_speedup_7680x4320.png" alt="MPI strong scaling speedup by rank count" loading="lazy"><figcaption>MPI: best around 8 ranks. The pipeline dip at 4 ranks is one rank's Sobel step running 4x slower because of where its buffers sit in memory, not communication (report/findings.md).</figcaption></figure>
+    <figure class="card"><img src="figs/mac-m5/mpi_comm_7680x4320.png" alt="MPI compute and communication time by rank count" loading="lazy"><figcaption>MPI time split into compute and communication. Communication grows with the number of ranks.</figcaption></figure>
+    <figure class="card"><img src="figs/mac-m5/sync_counters.png" alt="False sharing and synchronization counters" loading="lazy"><figcaption>False sharing: per-thread counters packed together vs padded to 128 bytes (the M5's cache line).</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2>Memory bandwidth and the roofline</h2>
+  <div class="grid2">
+    <figure class="card"><img src="figs/mac-m5/roofline_7680x4320.png" alt="Roofline plot for the Mac M5" loading="lazy"><figcaption>Roofline with measured M5 ceilings. Gray, blur_sep and the pipeline are memory-bound with all cores busy; the fused pipeline does the same work with about 4x fewer bytes.</figcaption></figure>
+    <figure class="card"><img src="figs/mac-m5/throughput_vs_size.png" alt="Throughput in megapixels per second against image size" loading="lazy"><figcaption>Throughput in megapixels per second as the image grows.</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2>GPU: where the time goes at 16384² (CUDA, T4)</h2>
+  <div class="card tablewrap"><table>
+    <thead><tr><th>Filter</th><th>Copy to GPU (ms)</th><th>Kernel (ms)</th><th>Copy back (ms)</th>
+    <th>End to end (ms)</th><th>Spent copying</th></tr></thead>
+    <tbody><tr><td>gray</td><td>180.0</td><td>8.2</td><td>60.5</td><td>248.7</td><td>96.7%</td></tr><tr><td>blur2d</td><td>57.1</td><td>21.9</td><td>57.6</td><td>136.6</td><td>83.9%</td></tr><tr><td>blur_sep</td><td>59.6</td><td>14.4</td><td>60.2</td><td>134.2</td><td>89.3%</td></tr><tr><td>sobel</td><td>57.1</td><td>9.3</td><td>56.3</td><td>122.7</td><td>92.4%</td></tr><tr><td>pipeline</td><td>170.6</td><td>28.7</td><td>57.1</td><td>256.4</td><td>88.8%</td></tr><tr><td>fused (tiled)</td><td>175.7</td><td>31.9</td><td>57.3</td><td>264.9</td><td>88.0%</td></tr></tbody></table></div>
+  <div class="grid2">
+    <figure class="card"><img src="figs/colab-t4/gpu_breakdown_16384x16384.png" alt="Stacked GPU time per filter" loading="lazy"><figcaption>Copy to GPU, compute and copy back per filter: CUDA (left) and OpenACC (right, hatched).</figcaption></figure>
+    <figure class="card"><img src="figs/colab-t4/cuda_variants_16384x16384.png" alt="CUDA kernel variants compared" loading="lazy"><figcaption>Naive, constant-memory and shared-memory tiled kernels. Tiling only pays off for the 5×5 blur; Nsight Compute shows the caches already serve the naive kernels' reads (report/tables/colab-t4_ncu.md).</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2>Pinned host memory, CUDA pipeline end to end</h2>
+  <div class="grid2">
+    <div class="card tablewrap"><table>
+      <thead><tr><th>Image</th><th>Pageable (ms)</th><th>Pinned (ms)</th><th>Faster by</th></tr></thead>
+      <tbody><tr><td>512×512</td><td>0.35</td><td>0.14</td><td>2.56×</td></tr><tr><td>1024×1024</td><td>1.15</td><td>0.48</td><td>2.41×</td></tr><tr><td>2048×2048</td><td>4.14</td><td>1.93</td><td>2.15×</td></tr><tr><td>4096×4096</td><td>17.50</td><td>7.96</td><td>2.20×</td></tr><tr><td>7680×4320</td><td>34.87</td><td>16.73</td><td>2.08×</td></tr><tr><td>16384×16384</td><td>264.35</td><td>114.31</td><td>2.31×</td></tr></tbody></table>
+      <p class="note" style="margin-top:10px">End to end = copy to GPU + kernel + copy back, both
+      columns from the same T4 session.</p></div>
+    <figure class="card"><img src="figs/colab-t4/gpu_pinned_bandwidth.png" alt="Transfer bandwidth, pageable vs pinned" loading="lazy"><figcaption>Page-locked buffers are copied by DMA directly: about 12 GB/s instead of about 4.5 GB/s.</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2>What the filters produce (512×512 test image)</h2>
+  <figure class="card samples"><img src="figs/samples/montage.png" alt="Input, grayscale, blur,
+  Sobel without blur, and the full pipeline output"><figcaption>Every backend produces exactly these
+  pixels; the sequential version is the reference.</figcaption></figure>
+</section>
+
+<footer>Generated 2026-11-28 by <code>scripts/dashboard.py</code> from
+<code>bench/results/mac-m5_20261109-120226.csv</code>, <code>bench/results/mac-m5_mpi_20261121-193154.csv</code>, <code>bench/results/colab-t4_cuda_20261109-070232.csv</code>, <code>bench/results/colab-t4_cuda_20261128-060544.csv</code> and the figures in
+<code>report/figs/</code>.</footer>
+</main></body></html>

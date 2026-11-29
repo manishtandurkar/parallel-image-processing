@@ -143,7 +143,8 @@ MP/s, strong and weak scaling) and writes figures to `report/figs/<machine>/` an
 `report/tables/<machine>_compare.md`. For a GPU machine use
 `python scripts/plot.py --machine colab-t4 --cpu-machine mac-m5`. Other analysis scripts:
 `final_table.py` (cross-backend comparison), `ncu_table.py` (Nsight Compute summary),
-`sample_images.py` (processed sample images in `report/figs/samples/`). Written-up findings that
+`sample_images.py` (processed sample images in `report/figs/samples/`), `dashboard.py`
+(local results dashboard, `report/dashboard.html`: open it in a browser). Written-up findings that
 go beyond the tables are in [`report/findings.md`](report/findings.md).
 
 Protocol highlights:
