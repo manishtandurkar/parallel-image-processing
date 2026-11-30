@@ -89,7 +89,9 @@ if(PAGP_SIMD)
     target_compile_options(pagp_simd_lib PRIVATE ${PAGP_NATIVE_FLAGS})
     add_test(NAME simd_vs_seq COMMAND test_simd)
   else()
-    message(STATUS "pagp_simd: AVX2 kernels (src/simd/avx2.cpp) not written yet; skipping")
+    pagp_backend(simd MAIN src/simd/main_simd.cpp SOURCES src/simd/avx2.cpp)
+    target_compile_options(pagp_simd_lib PRIVATE ${PAGP_NATIVE_FLAGS})
+    add_test(NAME simd_vs_seq COMMAND test_simd)
   endif()
 endif()
 
@@ -101,7 +103,6 @@ if(PAGP_OMP)
 
   # Roofline ceilings (bandwidth, peak arithmetic rate); not a backend, see bench/ceilings.cpp.
   add_executable(pagp_ceilings bench/ceilings.cpp)
-  target_compile_options(pagp_ceilings PRIVATE ${PAGP_NATIVE_FLAGS})
   target_link_libraries(pagp_ceilings PRIVATE OpenMP::OpenMP_CXX)
 endif()
 

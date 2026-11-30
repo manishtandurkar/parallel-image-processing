@@ -1,0 +1,696 @@
+src/simd/autovec.cpp:13:21: optimized: loop vectorized using 32 byte vectors
+src/simd/autovec.cpp:13:21: optimized: loop vectorized using 16 byte vectors
+src/simd/autovec.cpp:12:6: note: vectorized 1 loops in function.
+src/simd/autovec.cpp:15:1: note: ***** Analysis failed with vector mode V32QI
+src/simd/autovec.cpp:15:1: note: ***** Skipping vector mode V32QI, which would repeat the analysis for V32QI
+src/simd/autovec.cpp:90:21: optimized: loop vectorized using 32 byte vectors
+src/simd/autovec.cpp:90:21: optimized: loop vectorized using 16 byte vectors
+src/simd/autovec.cpp:85:6: note: vectorized 1 loops in function.
+src/simd/autovec.cpp:99:1: note: ***** Analysis failed with vector mode V4DI
+src/simd/autovec.cpp:99:1: note: ***** Skipping vector mode V32QI, which would repeat the analysis for V4DI
+src/simd/autovec.cpp:123:19: missed: statement clobbers memory: pagp::run_with_kernels (&kKernels, op_2(D), src_3(D), out_4(D), ws_5(D));
+src/simd/autovec.cpp:124:1: note: ***** Analysis failed with vector mode VOID
+include/pagp/pixel.hpp:30:38: missed: couldn't vectorize loop
+include/pagp/pixel.hpp:30:38: missed: not vectorized: control flow in loop.
+src/simd/autovec.cpp:74:31: optimized: loop vectorized using 32 byte vectors
+src/simd/autovec.cpp:74:31: optimized: loop vectorized using 16 byte vectors
+src/simd/autovec.cpp:68:21: missed: couldn't vectorize loop
+src/simd/autovec.cpp:68:21: missed: not vectorized: control flow in loop.
+src/simd/autovec.cpp:62:6: note: vectorized 1 loops in function.
+src/simd/autovec.cpp:81:12: note: ***** Analysis succeeded with vector mode V32QI
+src/simd/autovec.cpp:81:12: note: SLPing BB part
+src/simd/autovec.cpp:81:12: note: Costing subgraph: 
+src/simd/autovec.cpp:81:12: note: node 0x506e9d8 (max_nunits=2, refcnt=1) vector(2) float
+src/simd/autovec.cpp:81:12: note: op template: *_462 = sum_460;
+src/simd/autovec.cpp:81:12: note: 	stmt 0 *_462 = sum_460;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 *_812 = sum_810;
+src/simd/autovec.cpp:81:12: note: 	children 0x506ea58
+src/simd/autovec.cpp:81:12: note: node 0x506ea58 (max_nunits=2, refcnt=1) vector(2) float
+src/simd/autovec.cpp:81:12: note: op template: sum_460 = sum_453 + _459;
+src/simd/autovec.cpp:81:12: note: 	stmt 0 sum_460 = sum_453 + _459;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 sum_810 = sum_802 + _809;
+src/simd/autovec.cpp:81:12: note: 	children 0x506ead8 0x506f9d8
+src/simd/autovec.cpp:81:12: note: node 0x506ead8 (max_nunits=2, refcnt=1) vector(2) float
+src/simd/autovec.cpp:81:12: note: op template: sum_453 = sum_183 + _452;
+src/simd/autovec.cpp:81:12: note: 	stmt 0 sum_453 = sum_183 + _452;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 sum_802 = sum_795 + _801;
+src/simd/autovec.cpp:81:12: note: 	children 0x506eb58 0x506f6d8
+src/simd/autovec.cpp:81:12: note: node 0x506eb58 (max_nunits=2, refcnt=1) vector(2) float
+src/simd/autovec.cpp:81:12: note: op template: sum_183 = sum_225 + _182;
+src/simd/autovec.cpp:81:12: note: 	stmt 0 sum_183 = sum_225 + _182;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 sum_795 = sum_789 + _794;
+src/simd/autovec.cpp:81:12: note: 	children 0x506ebd8 0x506f358
+src/simd/autovec.cpp:81:12: note: node 0x506ebd8 (max_nunits=2, refcnt=1) vector(2) float
+src/simd/autovec.cpp:81:12: note: op template: sum_225 = sum_218 + _224;
+src/simd/autovec.cpp:81:12: note: 	stmt 0 sum_225 = sum_218 + _224;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 sum_789 = sum_782 + _788;
+src/simd/autovec.cpp:81:12: note: 	children 0x506ec58 0x506efd8
+src/simd/autovec.cpp:81:12: note: node 0x506ec58 (max_nunits=2, refcnt=1) vector(2) float
+src/simd/autovec.cpp:81:12: note: op template: sum_218 = _51 + 0.0;
+src/simd/autovec.cpp:81:12: note: 	stmt 0 sum_218 = _51 + 0.0;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 sum_782 = _781 + 0.0;
+src/simd/autovec.cpp:81:12: note: 	children 0x506ecd8 0x506ef58
+src/simd/autovec.cpp:81:12: note: node 0x506ecd8 (max_nunits=2, refcnt=1) vector(2) float
+src/simd/autovec.cpp:81:12: note: op template: _51 = _364 * 5.44886849820613861083984375e-2;
+src/simd/autovec.cpp:81:12: note: 	stmt 0 _51 = _364 * 5.44886849820613861083984375e-2;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 _781 = _780 * 5.44886849820613861083984375e-2;
+src/simd/autovec.cpp:81:12: note: 	children 0x506ed58 0x506eed8
+src/simd/autovec.cpp:81:12: note: node 0x506ed58 (max_nunits=2, refcnt=1) vector(2) float
+src/simd/autovec.cpp:81:12: note: op template: _364 = (float) _376;
+src/simd/autovec.cpp:81:12: note: 	stmt 0 _364 = (float) _376;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 _780 = (float) _779;
+src/simd/autovec.cpp:81:12: note: 	children 0x506edd8
+src/simd/autovec.cpp:81:12: note: node (external) 0x506edd8 (max_nunits=2, refcnt=1) vector(2) int
+src/simd/autovec.cpp:81:12: note: 	stmt 0 _376 = (int) _379;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 _779 = (int) _778;
+src/simd/autovec.cpp:81:12: note: 	children 0x506ee58
+src/simd/autovec.cpp:81:12: note: node 0x506ee58 (max_nunits=2, refcnt=1) const vector(2) unsigned char
+src/simd/autovec.cpp:81:12: note: op template: _379 = *_382;
+src/simd/autovec.cpp:81:12: note: 	stmt 0 _379 = *_382;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 _778 = *_777;
+src/simd/autovec.cpp:81:12: note: node (constant) 0x506eed8 (max_nunits=1, refcnt=1) vector(2) float
+src/simd/autovec.cpp:81:12: note: 	{ 5.44886849820613861083984375e-2, 5.44886849820613861083984375e-2 }
+src/simd/autovec.cpp:81:12: note: node (constant) 0x506ef58 (max_nunits=1, refcnt=1) vector(2) float
+src/simd/autovec.cpp:81:12: note: 	{ 0.0, 0.0 }
+src/simd/autovec.cpp:81:12: note: node 0x506efd8 (max_nunits=2, refcnt=1) vector(2) float
+src/simd/autovec.cpp:81:12: note: op template: _224 = _223 * 2.4420134723186492919921875e-1;
+src/simd/autovec.cpp:81:12: note: 	stmt 0 _224 = _223 * 2.4420134723186492919921875e-1;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 _788 = _181 * 2.4420134723186492919921875e-1;
+src/simd/autovec.cpp:81:12: note: 	children 0x506f058 0x506f2d8
+src/simd/autovec.cpp:81:12: note: node 0x506f058 (max_nunits=2, refcnt=1) vector(2) float
+src/simd/autovec.cpp:81:12: note: op template: _223 = (float) _222;
+src/simd/autovec.cpp:81:12: note: 	stmt 0 _223 = (float) _222;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 _181 = (float) _180;
+src/simd/autovec.cpp:81:12: note: 	children 0x506f0d8
+src/simd/autovec.cpp:81:12: note: node (external) 0x506f0d8 (max_nunits=2, refcnt=1) vector(2) int
+src/simd/autovec.cpp:81:12: note: 	stmt 0 _222 = (int) D__lsm0.473_763;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 _180 = (int) D__lsm1.474_764;
+src/simd/autovec.cpp:81:12: note: 	children 0x506f158
+src/simd/autovec.cpp:81:12: note: node 0x506f158 (max_nunits=2, refcnt=1) const vector(2) unsigned char
+src/simd/autovec.cpp:81:12: note: op template: D__lsm0.473_763 = PHI <_767(96), _456(105)>
+src/simd/autovec.cpp:81:12: note: 	stmt 0 D__lsm0.473_763 = PHI <_767(96), _456(105)>
+src/simd/autovec.cpp:81:12: note: 	stmt 1 D__lsm1.474_764 = PHI <_768(96), _805(105)>
+src/simd/autovec.cpp:81:12: note: 	children 0x506f1d8 0x506f258
+src/simd/autovec.cpp:81:12: note: node 0x506f1d8 (max_nunits=2, refcnt=1) const vector(2) unsigned char
+src/simd/autovec.cpp:81:12: note: op template: _767 = MEM[(const uint8_t *)_704 + -1B];
+src/simd/autovec.cpp:81:12: note: 	stmt 0 _767 = MEM[(const uint8_t *)_704 + -1B];
+src/simd/autovec.cpp:81:12: note: 	stmt 1 _768 = *_704;
+src/simd/autovec.cpp:81:12: note: node 0x506f258 (max_nunits=2, refcnt=2) const vector(2) unsigned char
+src/simd/autovec.cpp:81:12: note: op template: _456 = *_455;
+src/simd/autovec.cpp:81:12: note: 	stmt 0 _456 = *_455;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 _805 = *_804;
+src/simd/autovec.cpp:81:12: note: node (constant) 0x506f2d8 (max_nunits=1, refcnt=1) vector(2) float
+src/simd/autovec.cpp:81:12: note: 	{ 2.4420134723186492919921875e-1, 2.4420134723186492919921875e-1 }
+src/simd/autovec.cpp:81:12: note: node 0x506f358 (max_nunits=2, refcnt=1) vector(2) float
+src/simd/autovec.cpp:81:12: note: op template: _182 = _181 * 4.0261995792388916015625e-1;
+src/simd/autovec.cpp:81:12: note: 	stmt 0 _182 = _181 * 4.0261995792388916015625e-1;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 _794 = _451 * 4.0261995792388916015625e-1;
+src/simd/autovec.cpp:81:12: note: 	children 0x506f3d8 0x506f658
+src/simd/autovec.cpp:81:12: note: node 0x506f3d8 (max_nunits=2, refcnt=1) vector(2) float
+src/simd/autovec.cpp:81:12: note: op template: _181 = (float) _180;
+src/simd/autovec.cpp:81:12: note: 	stmt 0 _181 = (float) _180;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 _451 = (float) _450;
+src/simd/autovec.cpp:81:12: note: 	children 0x506f458
+src/simd/autovec.cpp:81:12: note: node (external) 0x506f458 (max_nunits=2, refcnt=1) vector(2) int
+src/simd/autovec.cpp:81:12: note: 	stmt 0 _180 = (int) D__lsm1.474_764;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 _450 = (int) D__lsm2.475_765;
+src/simd/autovec.cpp:81:12: note: 	children 0x506f4d8
+src/simd/autovec.cpp:81:12: note: node 0x506f4d8 (max_nunits=2, refcnt=1) const vector(2) unsigned char
+src/simd/autovec.cpp:81:12: note: op template: D__lsm1.474_764 = PHI <_768(96), _805(105)>
+src/simd/autovec.cpp:81:12: note: 	stmt 0 D__lsm1.474_764 = PHI <_768(96), _805(105)>
+src/simd/autovec.cpp:81:12: note: 	stmt 1 D__lsm2.475_765 = PHI <_769(96), _850(105)>
+src/simd/autovec.cpp:81:12: note: 	children 0x506f558 0x506f5d8
+src/simd/autovec.cpp:81:12: note: node 0x506f558 (max_nunits=2, refcnt=1) const vector(2) unsigned char
+src/simd/autovec.cpp:81:12: note: op template: _768 = *_704;
+src/simd/autovec.cpp:81:12: note: 	stmt 0 _768 = *_704;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 _769 = MEM[(const uint8_t *)_704 + 1B];
+src/simd/autovec.cpp:81:12: note: node 0x506f5d8 (max_nunits=2, refcnt=1) const vector(2) unsigned char
+src/simd/autovec.cpp:81:12: note: op template: _805 = *_804;
+src/simd/autovec.cpp:81:12: note: 	stmt 0 _805 = *_804;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 _850 = *_849;
+src/simd/autovec.cpp:81:12: note: node (constant) 0x506f658 (max_nunits=1, refcnt=1) vector(2) float
+src/simd/autovec.cpp:81:12: note: 	{ 4.0261995792388916015625e-1, 4.0261995792388916015625e-1 }
+src/simd/autovec.cpp:81:12: note: node 0x506f6d8 (max_nunits=2, refcnt=1) vector(2) float
+src/simd/autovec.cpp:81:12: note: op template: _452 = _451 * 2.4420134723186492919921875e-1;
+src/simd/autovec.cpp:81:12: note: 	stmt 0 _452 = _451 * 2.4420134723186492919921875e-1;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 _801 = _458 * 2.4420134723186492919921875e-1;
+src/simd/autovec.cpp:81:12: note: 	children 0x506f758 0x506f958
+src/simd/autovec.cpp:81:12: note: node 0x506f758 (max_nunits=2, refcnt=1) vector(2) float
+src/simd/autovec.cpp:81:12: note: op template: _451 = (float) _450;
+src/simd/autovec.cpp:81:12: note: 	stmt 0 _451 = (float) _450;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 _458 = (float) _457;
+src/simd/autovec.cpp:81:12: note: 	children 0x506f7d8
+src/simd/autovec.cpp:81:12: note: node (external) 0x506f7d8 (max_nunits=2, refcnt=1) vector(2) int
+src/simd/autovec.cpp:81:12: note: 	stmt 0 _450 = (int) D__lsm2.475_765;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 _457 = (int) _456;
+src/simd/autovec.cpp:81:12: note: 	children 0x506f8d8
+src/simd/autovec.cpp:81:12: note: node (external) 0x506f8d8 (max_nunits=1, refcnt=1)
+src/simd/autovec.cpp:81:12: note: 	{ D__lsm2.475_765, _456 }
+src/simd/autovec.cpp:81:12: note: node (constant) 0x506f958 (max_nunits=1, refcnt=1) vector(2) float
+src/simd/autovec.cpp:81:12: note: 	{ 2.4420134723186492919921875e-1, 2.4420134723186492919921875e-1 }
+src/simd/autovec.cpp:81:12: note: node 0x506f9d8 (max_nunits=2, refcnt=1) vector(2) float
+src/simd/autovec.cpp:81:12: note: op template: _459 = _458 * 5.44886849820613861083984375e-2;
+src/simd/autovec.cpp:81:12: note: 	stmt 0 _459 = _458 * 5.44886849820613861083984375e-2;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 _809 = _808 * 5.44886849820613861083984375e-2;
+src/simd/autovec.cpp:81:12: note: 	children 0x506fa58 0x506fb58
+src/simd/autovec.cpp:81:12: note: node 0x506fa58 (max_nunits=2, refcnt=1) vector(2) float
+src/simd/autovec.cpp:81:12: note: op template: _458 = (float) _457;
+src/simd/autovec.cpp:81:12: note: 	stmt 0 _458 = (float) _457;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 _808 = (float) _807;
+src/simd/autovec.cpp:81:12: note: 	children 0x506fad8
+src/simd/autovec.cpp:81:12: note: node (external) 0x506fad8 (max_nunits=2, refcnt=1) vector(2) int
+src/simd/autovec.cpp:81:12: note: 	stmt 0 _457 = (int) _456;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 _807 = (int) _805;
+src/simd/autovec.cpp:81:12: note: 	children 0x506f258
+src/simd/autovec.cpp:81:12: note: node (constant) 0x506fb58 (max_nunits=1, refcnt=1) vector(2) float
+src/simd/autovec.cpp:81:12: note: 	{ 5.44886849820613861083984375e-2, 5.44886849820613861083984375e-2 }
+src/simd/autovec.cpp:81:12: note: Cost model analysis: 
+src/simd/autovec.cpp:81:12: note: Cost model analysis for part in loop 12:
+  Vector cost: 364
+  Scalar cost: 356
+src/simd/autovec.cpp:81:12: missed: not vectorized: vectorization is not profitable.
+src/simd/autovec.cpp:81:12: note: ***** The result for vector mode V32QI would be the same
+src/simd/autovec.cpp:81:12: note: ***** Re-trying analysis with vector mode V16QI
+src/simd/autovec.cpp:81:12: note: ***** Analysis succeeded with vector mode V16QI
+src/simd/autovec.cpp:81:12: note: SLPing BB part
+src/simd/autovec.cpp:81:12: note: Costing subgraph: 
+src/simd/autovec.cpp:81:12: note: node 0x506ebd8 (max_nunits=2, refcnt=1) vector(2) float
+src/simd/autovec.cpp:81:12: note: op template: *_462 = sum_460;
+src/simd/autovec.cpp:81:12: note: 	stmt 0 *_462 = sum_460;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 *_812 = sum_810;
+src/simd/autovec.cpp:81:12: note: 	children 0x506efd8
+src/simd/autovec.cpp:81:12: note: node 0x506efd8 (max_nunits=2, refcnt=1) vector(2) float
+src/simd/autovec.cpp:81:12: note: op template: sum_460 = sum_453 + _459;
+src/simd/autovec.cpp:81:12: note: 	stmt 0 sum_460 = sum_453 + _459;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 sum_810 = sum_802 + _809;
+src/simd/autovec.cpp:81:12: note: 	children 0x506f2d8 0x506e358
+src/simd/autovec.cpp:81:12: note: node 0x506f2d8 (max_nunits=2, refcnt=1) vector(2) float
+src/simd/autovec.cpp:81:12: note: op template: sum_453 = sum_183 + _452;
+src/simd/autovec.cpp:81:12: note: 	stmt 0 sum_453 = sum_183 + _452;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 sum_802 = sum_795 + _801;
+src/simd/autovec.cpp:81:12: note: 	children 0x506f058 0x506e5d8
+src/simd/autovec.cpp:81:12: note: node 0x506f058 (max_nunits=2, refcnt=1) vector(2) float
+src/simd/autovec.cpp:81:12: note: op template: sum_183 = sum_225 + _182;
+src/simd/autovec.cpp:81:12: note: 	stmt 0 sum_183 = sum_225 + _182;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 sum_795 = sum_789 + _794;
+src/simd/autovec.cpp:81:12: note: 	children 0x506f0d8 0x506e7d8
+src/simd/autovec.cpp:81:12: note: node 0x506f0d8 (max_nunits=2, refcnt=1) vector(2) float
+src/simd/autovec.cpp:81:12: note: op template: sum_225 = sum_218 + _224;
+src/simd/autovec.cpp:81:12: note: 	stmt 0 sum_225 = sum_218 + _224;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 sum_789 = sum_782 + _788;
+src/simd/autovec.cpp:81:12: note: 	children 0x506f158 0x506edd8
+src/simd/autovec.cpp:81:12: note: node 0x506f158 (max_nunits=2, refcnt=1) vector(2) float
+src/simd/autovec.cpp:81:12: note: op template: sum_218 = _51 + 0.0;
+src/simd/autovec.cpp:81:12: note: 	stmt 0 sum_218 = _51 + 0.0;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 sum_782 = _781 + 0.0;
+src/simd/autovec.cpp:81:12: note: 	children 0x506f1d8 0x506ed58
+src/simd/autovec.cpp:81:12: note: node 0x506f1d8 (max_nunits=2, refcnt=1) vector(2) float
+src/simd/autovec.cpp:81:12: note: op template: _51 = _364 * 5.44886849820613861083984375e-2;
+src/simd/autovec.cpp:81:12: note: 	stmt 0 _51 = _364 * 5.44886849820613861083984375e-2;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 _781 = _780 * 5.44886849820613861083984375e-2;
+src/simd/autovec.cpp:81:12: note: 	children 0x506ec58 0x506eed8
+src/simd/autovec.cpp:81:12: note: node 0x506ec58 (max_nunits=2, refcnt=1) vector(2) float
+src/simd/autovec.cpp:81:12: note: op template: _364 = (float) _376;
+src/simd/autovec.cpp:81:12: note: 	stmt 0 _364 = (float) _376;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 _780 = (float) _779;
+src/simd/autovec.cpp:81:12: note: 	children 0x506ef58
+src/simd/autovec.cpp:81:12: note: node (external) 0x506ef58 (max_nunits=2, refcnt=1) vector(2) int
+src/simd/autovec.cpp:81:12: note: 	stmt 0 _376 = (int) _379;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 _779 = (int) _778;
+src/simd/autovec.cpp:81:12: note: 	children 0x506ecd8
+src/simd/autovec.cpp:81:12: note: node 0x506ecd8 (max_nunits=2, refcnt=1) const vector(2) unsigned char
+src/simd/autovec.cpp:81:12: note: op template: _379 = *_382;
+src/simd/autovec.cpp:81:12: note: 	stmt 0 _379 = *_382;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 _778 = *_777;
+src/simd/autovec.cpp:81:12: note: node (constant) 0x506eed8 (max_nunits=1, refcnt=1) vector(2) float
+src/simd/autovec.cpp:81:12: note: 	{ 5.44886849820613861083984375e-2, 5.44886849820613861083984375e-2 }
+src/simd/autovec.cpp:81:12: note: node (constant) 0x506ed58 (max_nunits=1, refcnt=1) vector(2) float
+src/simd/autovec.cpp:81:12: note: 	{ 0.0, 0.0 }
+src/simd/autovec.cpp:81:12: note: node 0x506edd8 (max_nunits=2, refcnt=1) vector(2) float
+src/simd/autovec.cpp:81:12: note: op template: _224 = _223 * 2.4420134723186492919921875e-1;
+src/simd/autovec.cpp:81:12: note: 	stmt 0 _224 = _223 * 2.4420134723186492919921875e-1;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 _788 = _181 * 2.4420134723186492919921875e-1;
+src/simd/autovec.cpp:81:12: note: 	children 0x506ee58 0x506e758
+src/simd/autovec.cpp:81:12: note: node 0x506ee58 (max_nunits=2, refcnt=1) vector(2) float
+src/simd/autovec.cpp:81:12: note: op template: _223 = (float) _222;
+src/simd/autovec.cpp:81:12: note: 	stmt 0 _223 = (float) _222;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 _181 = (float) _180;
+src/simd/autovec.cpp:81:12: note: 	children 0x506df58
+src/simd/autovec.cpp:81:12: note: node (external) 0x506df58 (max_nunits=2, refcnt=1) vector(2) int
+src/simd/autovec.cpp:81:12: note: 	stmt 0 _222 = (int) D__lsm0.473_763;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 _180 = (int) D__lsm1.474_764;
+src/simd/autovec.cpp:81:12: note: 	children 0x506dfd8
+src/simd/autovec.cpp:81:12: note: node 0x506dfd8 (max_nunits=2, refcnt=1) const vector(2) unsigned char
+src/simd/autovec.cpp:81:12: note: op template: D__lsm0.473_763 = PHI <_767(96), _456(105)>
+src/simd/autovec.cpp:81:12: note: 	stmt 0 D__lsm0.473_763 = PHI <_767(96), _456(105)>
+src/simd/autovec.cpp:81:12: note: 	stmt 1 D__lsm1.474_764 = PHI <_768(96), _805(105)>
+src/simd/autovec.cpp:81:12: note: 	children 0x506e6d8 0x506e8d8
+src/simd/autovec.cpp:81:12: note: node 0x506e6d8 (max_nunits=2, refcnt=1) const vector(2) unsigned char
+src/simd/autovec.cpp:81:12: note: op template: _767 = MEM[(const uint8_t *)_704 + -1B];
+src/simd/autovec.cpp:81:12: note: 	stmt 0 _767 = MEM[(const uint8_t *)_704 + -1B];
+src/simd/autovec.cpp:81:12: note: 	stmt 1 _768 = *_704;
+src/simd/autovec.cpp:81:12: note: node 0x506e8d8 (max_nunits=2, refcnt=2) const vector(2) unsigned char
+src/simd/autovec.cpp:81:12: note: op template: _456 = *_455;
+src/simd/autovec.cpp:81:12: note: 	stmt 0 _456 = *_455;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 _805 = *_804;
+src/simd/autovec.cpp:81:12: note: node (constant) 0x506e758 (max_nunits=1, refcnt=1) vector(2) float
+src/simd/autovec.cpp:81:12: note: 	{ 2.4420134723186492919921875e-1, 2.4420134723186492919921875e-1 }
+src/simd/autovec.cpp:81:12: note: node 0x506e7d8 (max_nunits=2, refcnt=1) vector(2) float
+src/simd/autovec.cpp:81:12: note: op template: _182 = _181 * 4.0261995792388916015625e-1;
+src/simd/autovec.cpp:81:12: note: 	stmt 0 _182 = _181 * 4.0261995792388916015625e-1;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 _794 = _451 * 4.0261995792388916015625e-1;
+src/simd/autovec.cpp:81:12: note: 	children 0x506e858 0x506e558
+src/simd/autovec.cpp:81:12: note: node 0x506e858 (max_nunits=2, refcnt=1) vector(2) float
+src/simd/autovec.cpp:81:12: note: op template: _181 = (float) _180;
+src/simd/autovec.cpp:81:12: note: 	stmt 0 _181 = (float) _180;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 _451 = (float) _450;
+src/simd/autovec.cpp:81:12: note: 	children 0x506e058
+src/simd/autovec.cpp:81:12: note: node (external) 0x506e058 (max_nunits=2, refcnt=1) vector(2) int
+src/simd/autovec.cpp:81:12: note: 	stmt 0 _180 = (int) D__lsm1.474_764;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 _450 = (int) D__lsm2.475_765;
+src/simd/autovec.cpp:81:12: note: 	children 0x506e458
+src/simd/autovec.cpp:81:12: note: node 0x506e458 (max_nunits=2, refcnt=1) const vector(2) unsigned char
+src/simd/autovec.cpp:81:12: note: op template: D__lsm1.474_764 = PHI <_768(96), _805(105)>
+src/simd/autovec.cpp:81:12: note: 	stmt 0 D__lsm1.474_764 = PHI <_768(96), _805(105)>
+src/simd/autovec.cpp:81:12: note: 	stmt 1 D__lsm2.475_765 = PHI <_769(96), _850(105)>
+src/simd/autovec.cpp:81:12: note: 	children 0x506e658 0x506e4d8
+src/simd/autovec.cpp:81:12: note: node 0x506e658 (max_nunits=2, refcnt=1) const vector(2) unsigned char
+src/simd/autovec.cpp:81:12: note: op template: _768 = *_704;
+src/simd/autovec.cpp:81:12: note: 	stmt 0 _768 = *_704;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 _769 = MEM[(const uint8_t *)_704 + 1B];
+src/simd/autovec.cpp:81:12: note: node 0x506e4d8 (max_nunits=2, refcnt=1) const vector(2) unsigned char
+src/simd/autovec.cpp:81:12: note: op template: _805 = *_804;
+src/simd/autovec.cpp:81:12: note: 	stmt 0 _805 = *_804;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 _850 = *_849;
+src/simd/autovec.cpp:81:12: note: node (constant) 0x506e558 (max_nunits=1, refcnt=1) vector(2) float
+src/simd/autovec.cpp:81:12: note: 	{ 4.0261995792388916015625e-1, 4.0261995792388916015625e-1 }
+src/simd/autovec.cpp:81:12: note: node 0x506e5d8 (max_nunits=2, refcnt=1) vector(2) float
+src/simd/autovec.cpp:81:12: note: op template: _452 = _451 * 2.4420134723186492919921875e-1;
+src/simd/autovec.cpp:81:12: note: 	stmt 0 _452 = _451 * 2.4420134723186492919921875e-1;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 _801 = _458 * 2.4420134723186492919921875e-1;
+src/simd/autovec.cpp:81:12: note: 	children 0x506e0d8 0x506e2d8
+src/simd/autovec.cpp:81:12: note: node 0x506e0d8 (max_nunits=2, refcnt=1) vector(2) float
+src/simd/autovec.cpp:81:12: note: op template: _451 = (float) _450;
+src/simd/autovec.cpp:81:12: note: 	stmt 0 _451 = (float) _450;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 _458 = (float) _457;
+src/simd/autovec.cpp:81:12: note: 	children 0x506e1d8
+src/simd/autovec.cpp:81:12: note: node (external) 0x506e1d8 (max_nunits=2, refcnt=1) vector(2) int
+src/simd/autovec.cpp:81:12: note: 	stmt 0 _450 = (int) D__lsm2.475_765;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 _457 = (int) _456;
+src/simd/autovec.cpp:81:12: note: 	children 0x506e258
+src/simd/autovec.cpp:81:12: note: node (external) 0x506e258 (max_nunits=1, refcnt=1)
+src/simd/autovec.cpp:81:12: note: 	{ D__lsm2.475_765, _456 }
+src/simd/autovec.cpp:81:12: note: node (constant) 0x506e2d8 (max_nunits=1, refcnt=1) vector(2) float
+src/simd/autovec.cpp:81:12: note: 	{ 2.4420134723186492919921875e-1, 2.4420134723186492919921875e-1 }
+src/simd/autovec.cpp:81:12: note: node 0x506e358 (max_nunits=2, refcnt=1) vector(2) float
+src/simd/autovec.cpp:81:12: note: op template: _459 = _458 * 5.44886849820613861083984375e-2;
+src/simd/autovec.cpp:81:12: note: 	stmt 0 _459 = _458 * 5.44886849820613861083984375e-2;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 _809 = _808 * 5.44886849820613861083984375e-2;
+src/simd/autovec.cpp:81:12: note: 	children 0x506e158 0x506e958
+src/simd/autovec.cpp:81:12: note: node 0x506e158 (max_nunits=2, refcnt=1) vector(2) float
+src/simd/autovec.cpp:81:12: note: op template: _458 = (float) _457;
+src/simd/autovec.cpp:81:12: note: 	stmt 0 _458 = (float) _457;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 _808 = (float) _807;
+src/simd/autovec.cpp:81:12: note: 	children 0x506fbd8
+src/simd/autovec.cpp:81:12: note: node (external) 0x506fbd8 (max_nunits=2, refcnt=1) vector(2) int
+src/simd/autovec.cpp:81:12: note: 	stmt 0 _457 = (int) _456;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 _807 = (int) _805;
+src/simd/autovec.cpp:81:12: note: 	children 0x506e8d8
+src/simd/autovec.cpp:81:12: note: node (constant) 0x506e958 (max_nunits=1, refcnt=1) vector(2) float
+src/simd/autovec.cpp:81:12: note: 	{ 5.44886849820613861083984375e-2, 5.44886849820613861083984375e-2 }
+src/simd/autovec.cpp:81:12: note: Cost model analysis: 
+src/simd/autovec.cpp:81:12: note: Cost model analysis for part in loop 12:
+  Vector cost: 364
+  Scalar cost: 356
+src/simd/autovec.cpp:81:12: missed: not vectorized: vectorization is not profitable.
+src/simd/autovec.cpp:81:12: note: ***** Re-trying analysis with vector mode V8QI
+src/simd/autovec.cpp:81:12: note: ***** Analysis succeeded with vector mode V8QI
+src/simd/autovec.cpp:81:12: note: SLPing BB part
+src/simd/autovec.cpp:81:12: note: Costing subgraph: 
+src/simd/autovec.cpp:81:12: note: node 0x506f0d8 (max_nunits=2, refcnt=1) vector(2) float
+src/simd/autovec.cpp:81:12: note: op template: *_462 = sum_460;
+src/simd/autovec.cpp:81:12: note: 	stmt 0 *_462 = sum_460;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 *_812 = sum_810;
+src/simd/autovec.cpp:81:12: note: 	children 0x506edd8
+src/simd/autovec.cpp:81:12: note: node 0x506edd8 (max_nunits=2, refcnt=1) vector(2) float
+src/simd/autovec.cpp:81:12: note: op template: sum_460 = sum_453 + _459;
+src/simd/autovec.cpp:81:12: note: 	stmt 0 sum_460 = sum_453 + _459;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 sum_810 = sum_802 + _809;
+src/simd/autovec.cpp:81:12: note: 	children 0x506e758 0x506f6d8
+src/simd/autovec.cpp:81:12: note: node 0x506e758 (max_nunits=2, refcnt=1) vector(2) float
+src/simd/autovec.cpp:81:12: note: op template: sum_453 = sum_183 + _452;
+src/simd/autovec.cpp:81:12: note: 	stmt 0 sum_453 = sum_183 + _452;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 sum_802 = sum_795 + _801;
+src/simd/autovec.cpp:81:12: note: 	children 0x506ee58 0x506eb58
+src/simd/autovec.cpp:81:12: note: node 0x506ee58 (max_nunits=2, refcnt=1) vector(2) float
+src/simd/autovec.cpp:81:12: note: op template: sum_183 = sum_225 + _182;
+src/simd/autovec.cpp:81:12: note: 	stmt 0 sum_183 = sum_225 + _182;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 sum_795 = sum_789 + _794;
+src/simd/autovec.cpp:81:12: note: 	children 0x506df58 0x506f458
+src/simd/autovec.cpp:81:12: note: node 0x506df58 (max_nunits=2, refcnt=1) vector(2) float
+src/simd/autovec.cpp:81:12: note: op template: sum_225 = sum_218 + _224;
+src/simd/autovec.cpp:81:12: note: 	stmt 0 sum_225 = sum_218 + _224;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 sum_789 = sum_782 + _788;
+src/simd/autovec.cpp:81:12: note: 	children 0x506dfd8 0x506ef58
+src/simd/autovec.cpp:81:12: note: node 0x506dfd8 (max_nunits=2, refcnt=1) vector(2) float
+src/simd/autovec.cpp:81:12: note: op template: sum_218 = _51 + 0.0;
+src/simd/autovec.cpp:81:12: note: 	stmt 0 sum_218 = _51 + 0.0;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 sum_782 = _781 + 0.0;
+src/simd/autovec.cpp:81:12: note: 	children 0x506e6d8 0x506ec58
+src/simd/autovec.cpp:81:12: note: node 0x506e6d8 (max_nunits=2, refcnt=1) vector(2) float
+src/simd/autovec.cpp:81:12: note: op template: _51 = _364 * 5.44886849820613861083984375e-2;
+src/simd/autovec.cpp:81:12: note: 	stmt 0 _51 = _364 * 5.44886849820613861083984375e-2;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 _781 = _780 * 5.44886849820613861083984375e-2;
+src/simd/autovec.cpp:81:12: note: 	children 0x506f158 0x506eed8
+src/simd/autovec.cpp:81:12: note: node 0x506f158 (max_nunits=2, refcnt=1) vector(2) float
+src/simd/autovec.cpp:81:12: note: op template: _364 = (float) _376;
+src/simd/autovec.cpp:81:12: note: 	stmt 0 _364 = (float) _376;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 _780 = (float) _779;
+src/simd/autovec.cpp:81:12: note: 	children 0x506ed58
+src/simd/autovec.cpp:81:12: note: node (external) 0x506ed58 (max_nunits=2, refcnt=1) vector(2) int
+src/simd/autovec.cpp:81:12: note: 	stmt 0 _376 = (int) _379;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 _779 = (int) _778;
+src/simd/autovec.cpp:81:12: note: 	children 0x506f1d8
+src/simd/autovec.cpp:81:12: note: node 0x506f1d8 (max_nunits=2, refcnt=1) const vector(2) unsigned char
+src/simd/autovec.cpp:81:12: note: op template: _379 = *_382;
+src/simd/autovec.cpp:81:12: note: 	stmt 0 _379 = *_382;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 _778 = *_777;
+src/simd/autovec.cpp:81:12: note: node (constant) 0x506eed8 (max_nunits=1, refcnt=1) vector(2) float
+src/simd/autovec.cpp:81:12: note: 	{ 5.44886849820613861083984375e-2, 5.44886849820613861083984375e-2 }
+src/simd/autovec.cpp:81:12: note: node (constant) 0x506ec58 (max_nunits=1, refcnt=1) vector(2) float
+src/simd/autovec.cpp:81:12: note: 	{ 0.0, 0.0 }
+src/simd/autovec.cpp:81:12: note: node 0x506ef58 (max_nunits=2, refcnt=1) vector(2) float
+src/simd/autovec.cpp:81:12: note: op template: _224 = _223 * 2.4420134723186492919921875e-1;
+src/simd/autovec.cpp:81:12: note: 	stmt 0 _224 = _223 * 2.4420134723186492919921875e-1;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 _788 = _181 * 2.4420134723186492919921875e-1;
+src/simd/autovec.cpp:81:12: note: 	children 0x506ecd8 0x506f3d8
+src/simd/autovec.cpp:81:12: note: node 0x506ecd8 (max_nunits=2, refcnt=1) vector(2) float
+src/simd/autovec.cpp:81:12: note: op template: _223 = (float) _222;
+src/simd/autovec.cpp:81:12: note: 	stmt 0 _223 = (float) _222;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 _181 = (float) _180;
+src/simd/autovec.cpp:81:12: note: 	children 0x506e9d8
+src/simd/autovec.cpp:81:12: note: node (external) 0x506e9d8 (max_nunits=2, refcnt=1) vector(2) int
+src/simd/autovec.cpp:81:12: note: 	stmt 0 _222 = (int) D__lsm0.473_763;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 _180 = (int) D__lsm1.474_764;
+src/simd/autovec.cpp:81:12: note: 	children 0x506ea58
+src/simd/autovec.cpp:81:12: note: node 0x506ea58 (max_nunits=2, refcnt=1) const vector(2) unsigned char
+src/simd/autovec.cpp:81:12: note: op template: D__lsm0.473_763 = PHI <_767(96), _456(105)>
+src/simd/autovec.cpp:81:12: note: 	stmt 0 D__lsm0.473_763 = PHI <_767(96), _456(105)>
+src/simd/autovec.cpp:81:12: note: 	stmt 1 D__lsm1.474_764 = PHI <_768(96), _805(105)>
+src/simd/autovec.cpp:81:12: note: 	children 0x506f658 0x506f5d8
+src/simd/autovec.cpp:81:12: note: node 0x506f658 (max_nunits=2, refcnt=1) const vector(2) unsigned char
+src/simd/autovec.cpp:81:12: note: op template: _767 = MEM[(const uint8_t *)_704 + -1B];
+src/simd/autovec.cpp:81:12: note: 	stmt 0 _767 = MEM[(const uint8_t *)_704 + -1B];
+src/simd/autovec.cpp:81:12: note: 	stmt 1 _768 = *_704;
+src/simd/autovec.cpp:81:12: note: node 0x506f5d8 (max_nunits=2, refcnt=2) const vector(2) unsigned char
+src/simd/autovec.cpp:81:12: note: op template: _456 = *_455;
+src/simd/autovec.cpp:81:12: note: 	stmt 0 _456 = *_455;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 _805 = *_804;
+src/simd/autovec.cpp:81:12: note: node (constant) 0x506f3d8 (max_nunits=1, refcnt=1) vector(2) float
+src/simd/autovec.cpp:81:12: note: 	{ 2.4420134723186492919921875e-1, 2.4420134723186492919921875e-1 }
+src/simd/autovec.cpp:81:12: note: node 0x506f458 (max_nunits=2, refcnt=1) vector(2) float
+src/simd/autovec.cpp:81:12: note: op template: _182 = _181 * 4.0261995792388916015625e-1;
+src/simd/autovec.cpp:81:12: note: 	stmt 0 _182 = _181 * 4.0261995792388916015625e-1;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 _794 = _451 * 4.0261995792388916015625e-1;
+src/simd/autovec.cpp:81:12: note: 	children 0x506f4d8 0x506f8d8
+src/simd/autovec.cpp:81:12: note: node 0x506f4d8 (max_nunits=2, refcnt=1) vector(2) float
+src/simd/autovec.cpp:81:12: note: op template: _181 = (float) _180;
+src/simd/autovec.cpp:81:12: note: 	stmt 0 _181 = (float) _180;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 _451 = (float) _450;
+src/simd/autovec.cpp:81:12: note: 	children 0x506f9d8
+src/simd/autovec.cpp:81:12: note: node (external) 0x506f9d8 (max_nunits=2, refcnt=1) vector(2) int
+src/simd/autovec.cpp:81:12: note: 	stmt 0 _180 = (int) D__lsm1.474_764;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 _450 = (int) D__lsm2.475_765;
+src/simd/autovec.cpp:81:12: note: 	children 0x506f758
+src/simd/autovec.cpp:81:12: note: node 0x506f758 (max_nunits=2, refcnt=1) const vector(2) unsigned char
+src/simd/autovec.cpp:81:12: note: op template: D__lsm1.474_764 = PHI <_768(96), _805(105)>
+src/simd/autovec.cpp:81:12: note: 	stmt 0 D__lsm1.474_764 = PHI <_768(96), _805(105)>
+src/simd/autovec.cpp:81:12: note: 	stmt 1 D__lsm2.475_765 = PHI <_769(96), _850(105)>
+src/simd/autovec.cpp:81:12: note: 	children 0x506f358 0x506f7d8
+src/simd/autovec.cpp:81:12: note: node 0x506f358 (max_nunits=2, refcnt=1) const vector(2) unsigned char
+src/simd/autovec.cpp:81:12: note: op template: _768 = *_704;
+src/simd/autovec.cpp:81:12: note: 	stmt 0 _768 = *_704;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 _769 = MEM[(const uint8_t *)_704 + 1B];
+src/simd/autovec.cpp:81:12: note: node 0x506f7d8 (max_nunits=2, refcnt=1) const vector(2) unsigned char
+src/simd/autovec.cpp:81:12: note: op template: _805 = *_804;
+src/simd/autovec.cpp:81:12: note: 	stmt 0 _805 = *_804;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 _850 = *_849;
+src/simd/autovec.cpp:81:12: note: node (constant) 0x506f8d8 (max_nunits=1, refcnt=1) vector(2) float
+src/simd/autovec.cpp:81:12: note: 	{ 4.0261995792388916015625e-1, 4.0261995792388916015625e-1 }
+src/simd/autovec.cpp:81:12: note: node 0x506eb58 (max_nunits=2, refcnt=1) vector(2) float
+src/simd/autovec.cpp:81:12: note: op template: _452 = _451 * 2.4420134723186492919921875e-1;
+src/simd/autovec.cpp:81:12: note: 	stmt 0 _452 = _451 * 2.4420134723186492919921875e-1;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 _801 = _458 * 2.4420134723186492919921875e-1;
+src/simd/autovec.cpp:81:12: note: 	children 0x506fb58 0x506ead8
+src/simd/autovec.cpp:81:12: note: node 0x506fb58 (max_nunits=2, refcnt=1) vector(2) float
+src/simd/autovec.cpp:81:12: note: op template: _451 = (float) _450;
+src/simd/autovec.cpp:81:12: note: 	stmt 0 _451 = (float) _450;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 _458 = (float) _457;
+src/simd/autovec.cpp:81:12: note: 	children 0x506fad8
+src/simd/autovec.cpp:81:12: note: node (external) 0x506fad8 (max_nunits=2, refcnt=1) vector(2) int
+src/simd/autovec.cpp:81:12: note: 	stmt 0 _450 = (int) D__lsm2.475_765;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 _457 = (int) _456;
+src/simd/autovec.cpp:81:12: note: 	children 0x506f258
+src/simd/autovec.cpp:81:12: note: node (external) 0x506f258 (max_nunits=1, refcnt=1)
+src/simd/autovec.cpp:81:12: note: 	{ D__lsm2.475_765, _456 }
+src/simd/autovec.cpp:81:12: note: node (constant) 0x506ead8 (max_nunits=1, refcnt=1) vector(2) float
+src/simd/autovec.cpp:81:12: note: 	{ 2.4420134723186492919921875e-1, 2.4420134723186492919921875e-1 }
+src/simd/autovec.cpp:81:12: note: node 0x506f6d8 (max_nunits=2, refcnt=1) vector(2) float
+src/simd/autovec.cpp:81:12: note: op template: _459 = _458 * 5.44886849820613861083984375e-2;
+src/simd/autovec.cpp:81:12: note: 	stmt 0 _459 = _458 * 5.44886849820613861083984375e-2;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 _809 = _808 * 5.44886849820613861083984375e-2;
+src/simd/autovec.cpp:81:12: note: 	children 0x506fa58 0x506f558
+src/simd/autovec.cpp:81:12: note: node 0x506fa58 (max_nunits=2, refcnt=1) vector(2) float
+src/simd/autovec.cpp:81:12: note: op template: _458 = (float) _457;
+src/simd/autovec.cpp:81:12: note: 	stmt 0 _458 = (float) _457;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 _808 = (float) _807;
+src/simd/autovec.cpp:81:12: note: 	children 0x506f858
+src/simd/autovec.cpp:81:12: note: node (external) 0x506f858 (max_nunits=2, refcnt=1) vector(2) int
+src/simd/autovec.cpp:81:12: note: 	stmt 0 _457 = (int) _456;
+src/simd/autovec.cpp:81:12: note: 	stmt 1 _807 = (int) _805;
+src/simd/autovec.cpp:81:12: note: 	children 0x506f5d8
+src/simd/autovec.cpp:81:12: note: node (constant) 0x506f558 (max_nunits=1, refcnt=1) vector(2) float
+src/simd/autovec.cpp:81:12: note: 	{ 5.44886849820613861083984375e-2, 5.44886849820613861083984375e-2 }
+src/simd/autovec.cpp:81:12: note: Cost model analysis: 
+src/simd/autovec.cpp:81:12: note: Cost model analysis for part in loop 12:
+  Vector cost: 364
+  Scalar cost: 356
+src/simd/autovec.cpp:81:12: missed: not vectorized: vectorization is not profitable.
+src/simd/autovec.cpp:81:12: note: ***** Re-trying analysis with vector mode V4QI
+src/simd/autovec.cpp:62:6: note: ***** Analysis failed with vector mode V4QI
+src/simd/autovec.cpp:22:23: missed: couldn't vectorize loop
+src/simd/autovec.cpp:22:23: missed: not vectorized: control flow in loop.
+include/pagp/pixel.hpp:21:23: missed: couldn't vectorize loop
+include/pagp/pixel.hpp:23:31: missed: not vectorized: no vectype for stmt: _6 = kGauss2D.w[ky_475][0];
+ scalar_type: const float
+src/simd/autovec.cpp:31:31: optimized: loop vectorized using 32 byte vectors
+src/simd/autovec.cpp:31:31: optimized: loop vectorized using 16 byte vectors
+src/simd/autovec.cpp:26:21: missed: couldn't vectorize loop
+src/simd/autovec.cpp:26:21: missed: not vectorized: loop nest containing two or more consecutive inner loops cannot be vectorized
+include/pagp/pixel.hpp:21:23: missed: couldn't vectorize loop
+include/pagp/pixel.hpp:21:23: missed: not vectorized: control flow in loop.
+include/pagp/pixel.hpp:21:23: missed: couldn't vectorize loop
+include/pagp/pixel.hpp:21:23: missed: not vectorized: control flow in loop.
+include/pagp/pixel.hpp:21:23: missed: couldn't vectorize loop
+include/pagp/pixel.hpp:21:23: missed: not vectorized: control flow in loop.
+include/pagp/pixel.hpp:21:23: missed: couldn't vectorize loop
+include/pagp/pixel.hpp:23:31: missed: not vectorized: no vectype for stmt: _321 = kGauss2D.w[ky_374][0];
+ scalar_type: const float
+src/simd/autovec.cpp:17:6: note: vectorized 1 loops in function.
+src/simd/autovec.cpp:20:52: note: ***** Analysis succeeded with vector mode V4DI
+src/simd/autovec.cpp:20:52: note: SLPing BB part
+src/simd/autovec.cpp:20:52: note: Costing subgraph: 
+src/simd/autovec.cpp:20:52: note: node 0x4e41e08 (max_nunits=4, refcnt=1) vector(4) long unsigned int
+src/simd/autovec.cpp:20:52: note: op template: r[0] = r0_153;
+src/simd/autovec.cpp:20:52: note: 	stmt 0 r[0] = r0_153;
+src/simd/autovec.cpp:20:52: note: 	stmt 1 r[1] = r1_154;
+src/simd/autovec.cpp:20:52: note: 	stmt 2 r[2] = r2_155;
+src/simd/autovec.cpp:20:52: note: 	stmt 3 r[3] = r3_156;
+src/simd/autovec.cpp:20:52: note: 	children 0x4e41e88
+src/simd/autovec.cpp:20:52: note: node 0x4e41e88 (max_nunits=4, refcnt=1) vector(4) long unsigned int
+src/simd/autovec.cpp:20:52: note: op template: r0_153 = *rows_152(D);
+src/simd/autovec.cpp:20:52: note: 	stmt 0 r0_153 = *rows_152(D);
+src/simd/autovec.cpp:20:52: note: 	stmt 1 r1_154 = MEM[(const uint8_t * const *)rows_152(D) + 8B];
+src/simd/autovec.cpp:20:52: note: 	stmt 2 r2_155 = MEM[(const uint8_t * const *)rows_152(D) + 16B];
+src/simd/autovec.cpp:20:52: note: 	stmt 3 r3_156 = MEM[(const uint8_t * const *)rows_152(D) + 24B];
+src/simd/autovec.cpp:20:52: note: Cost model analysis: 
+src/simd/autovec.cpp:20:52: note: Cost model analysis for part in loop 0:
+  Vector cost: 44
+  Scalar cost: 112
+src/simd/autovec.cpp:20:52: note: Basic block will be vectorized using SLP
+src/simd/autovec.cpp:20:52: note: Vectorizing SLP tree:
+src/simd/autovec.cpp:20:52: note: node 0x4e41e08 (max_nunits=4, refcnt=1) vector(4) long unsigned int
+src/simd/autovec.cpp:20:52: note: op template: r[0] = r0_153;
+src/simd/autovec.cpp:20:52: note: 	stmt 0 r[0] = r0_153;
+src/simd/autovec.cpp:20:52: note: 	stmt 1 r[1] = r1_154;
+src/simd/autovec.cpp:20:52: note: 	stmt 2 r[2] = r2_155;
+src/simd/autovec.cpp:20:52: note: 	stmt 3 r[3] = r3_156;
+src/simd/autovec.cpp:20:52: note: 	children 0x4e41e88
+src/simd/autovec.cpp:20:52: note: node 0x4e41e88 (max_nunits=4, refcnt=1) vector(4) long unsigned int
+src/simd/autovec.cpp:20:52: note: op template: r0_153 = *rows_152(D);
+src/simd/autovec.cpp:20:52: note: 	stmt 0 r0_153 = *rows_152(D);
+src/simd/autovec.cpp:20:52: note: 	stmt 1 r1_154 = MEM[(const uint8_t * const *)rows_152(D) + 8B];
+src/simd/autovec.cpp:20:52: note: 	stmt 2 r2_155 = MEM[(const uint8_t * const *)rows_152(D) + 16B];
+src/simd/autovec.cpp:20:52: note: 	stmt 3 r3_156 = MEM[(const uint8_t * const *)rows_152(D) + 24B];
+src/simd/autovec.cpp:20:52: note: ------>vectorizing SLP node starting from: r0_153 = *rows_152(D);
+src/simd/autovec.cpp:20:52: note: transform load. ncopies = 1
+src/simd/autovec.cpp:20:52: note: create vector_type-pointer variable to type: vector(4) long unsigned int  vectorizing a pointer ref: *rows_152(D)
+src/simd/autovec.cpp:20:52: note: created vectp.988_1643
+src/simd/autovec.cpp:20:52: note: add new stmt: vect_r0_153.989_1669 = MEM <vector(4) long unsigned int> [(const uint8_t * const *)vectp.988_1643];
+src/simd/autovec.cpp:20:52: note: add new stmt: vectp.988_1694 = vectp.988_1643 + 8;
+src/simd/autovec.cpp:20:52: note: extracting lane for live stmt r0_153 = *rows_152(D);
+src/simd/autovec.cpp:20:52: note: extracting lane for live stmt r1_154 = MEM[(const uint8_t * const *)rows_152(D) + 8B];
+src/simd/autovec.cpp:20:52: note: extracting lane for live stmt r2_155 = MEM[(const uint8_t * const *)rows_152(D) + 16B];
+src/simd/autovec.cpp:20:52: note: extracting lane for live stmt r3_156 = MEM[(const uint8_t * const *)rows_152(D) + 24B];
+src/simd/autovec.cpp:20:52: note: ------>vectorizing SLP node starting from: r[0] = r0_153;
+src/simd/autovec.cpp:20:52: note: vect_is_simple_use: operand *rows_152(D), type of def: internal
+src/simd/autovec.cpp:20:52: note: vect_is_simple_use: operand MEM[(const uint8_t * const *)rows_152(D) + 8B], type of def: internal
+src/simd/autovec.cpp:20:52: note: vect_is_simple_use: operand MEM[(const uint8_t * const *)rows_152(D) + 16B], type of def: internal
+src/simd/autovec.cpp:20:52: note: vect_is_simple_use: operand MEM[(const uint8_t * const *)rows_152(D) + 24B], type of def: internal
+src/simd/autovec.cpp:20:52: note: transform store. ncopies = 1
+src/simd/autovec.cpp:20:52: note: create vector_type-pointer variable to type: vector(4) long unsigned int  vectorizing a pointer ref: r[0]
+src/simd/autovec.cpp:20:52: note: created &r[0]
+src/simd/autovec.cpp:20:52: note: add new stmt: MEM <vector(4) long unsigned int> [(const uint8_t * *)&r] = vect_r0_153.989_1669;
+src/simd/autovec.cpp:20:52: note: vectorizing stmts using SLP.
+src/simd/autovec.cpp:20:52: optimized: basic block part vectorized using 32 byte vectors
+src/simd/autovec.cpp:20:52: note: ***** The result for vector mode V32QI would be the same
+src/simd/autovec.cpp:105:23: missed: couldn't vectorize loop
+src/simd/autovec.cpp:105:23: missed: not vectorized: control flow in loop.
+src/simd/autovec.cpp:111:21: optimized: loop vectorized using 32 byte vectors
+src/simd/autovec.cpp:111:21: optimized: loop vectorized using 16 byte vectors
+include/pagp/pixel.hpp:47:23: missed: couldn't vectorize loop
+include/pagp/pixel.hpp:49:22: missed: not vectorized: no vectype for stmt: _453 = *_436;
+ scalar_type: const uint8_t * const
+include/pagp/pixel.hpp:47:23: missed: couldn't vectorize loop
+include/pagp/pixel.hpp:49:22: missed: not vectorized: no vectype for stmt: _319 = *_318;
+ scalar_type: const uint8_t * const
+src/simd/autovec.cpp:101:6: note: vectorized 1 loops in function.
+src/simd/autovec.cpp:103:36: note: ***** Analysis succeeded with vector mode V4DI
+src/simd/autovec.cpp:103:36: note: SLPing BB part
+src/simd/autovec.cpp:103:36: note: Costing subgraph: 
+src/simd/autovec.cpp:103:36: note: node 0x5366f98 (max_nunits=2, refcnt=1) vector(2) long unsigned int
+src/simd/autovec.cpp:103:36: note: op template: r[0] = r0_57;
+src/simd/autovec.cpp:103:36: note: 	stmt 0 r[0] = r0_57;
+src/simd/autovec.cpp:103:36: note: 	stmt 1 r[1] = r1_58;
+src/simd/autovec.cpp:103:36: note: 	children 0x5367018
+src/simd/autovec.cpp:103:36: note: node 0x5367018 (max_nunits=2, refcnt=1) vector(2) long unsigned int
+src/simd/autovec.cpp:103:36: note: op template: r0_57 = *rows_56(D);
+src/simd/autovec.cpp:103:36: note: 	stmt 0 r0_57 = *rows_56(D);
+src/simd/autovec.cpp:103:36: note: 	stmt 1 r1_58 = MEM[(const uint8_t * const *)rows_56(D) + 8B];
+src/simd/autovec.cpp:103:36: note: Cost model analysis: 
+src/simd/autovec.cpp:103:36: note: Cost model analysis for part in loop 0:
+  Vector cost: 36
+  Scalar cost: 56
+src/simd/autovec.cpp:103:36: note: Basic block will be vectorized using SLP
+src/simd/autovec.cpp:103:36: note: Vectorizing SLP tree:
+src/simd/autovec.cpp:103:36: note: node 0x5366f98 (max_nunits=2, refcnt=1) vector(2) long unsigned int
+src/simd/autovec.cpp:103:36: note: op template: r[0] = r0_57;
+src/simd/autovec.cpp:103:36: note: 	stmt 0 r[0] = r0_57;
+src/simd/autovec.cpp:103:36: note: 	stmt 1 r[1] = r1_58;
+src/simd/autovec.cpp:103:36: note: 	children 0x5367018
+src/simd/autovec.cpp:103:36: note: node 0x5367018 (max_nunits=2, refcnt=1) vector(2) long unsigned int
+src/simd/autovec.cpp:103:36: note: op template: r0_57 = *rows_56(D);
+src/simd/autovec.cpp:103:36: note: 	stmt 0 r0_57 = *rows_56(D);
+src/simd/autovec.cpp:103:36: note: 	stmt 1 r1_58 = MEM[(const uint8_t * const *)rows_56(D) + 8B];
+src/simd/autovec.cpp:103:36: note: ------>vectorizing SLP node starting from: r0_57 = *rows_56(D);
+src/simd/autovec.cpp:103:36: note: transform load. ncopies = 1
+src/simd/autovec.cpp:103:36: note: create vector_type-pointer variable to type: vector(2) long unsigned int  vectorizing a pointer ref: *rows_56(D)
+src/simd/autovec.cpp:103:36: note: created vectp.1300_999
+src/simd/autovec.cpp:103:36: note: add new stmt: vect_r0_57.1301_1000 = MEM <vector(2) long unsigned int> [(const uint8_t * const *)vectp.1300_999];
+src/simd/autovec.cpp:103:36: note: add new stmt: vectp.1300_1004 = vectp.1300_999 + 8;
+src/simd/autovec.cpp:103:36: note: extracting lane for live stmt r0_57 = *rows_56(D);
+src/simd/autovec.cpp:103:36: note: extracting lane for live stmt r1_58 = MEM[(const uint8_t * const *)rows_56(D) + 8B];
+src/simd/autovec.cpp:103:36: note: ------>vectorizing SLP node starting from: r[0] = r0_57;
+src/simd/autovec.cpp:103:36: note: vect_is_simple_use: operand *rows_56(D), type of def: internal
+src/simd/autovec.cpp:103:36: note: vect_is_simple_use: operand MEM[(const uint8_t * const *)rows_56(D) + 8B], type of def: internal
+src/simd/autovec.cpp:103:36: note: transform store. ncopies = 1
+src/simd/autovec.cpp:103:36: note: create vector_type-pointer variable to type: vector(2) long unsigned int  vectorizing a pointer ref: r[0]
+src/simd/autovec.cpp:103:36: note: created &r[0]
+src/simd/autovec.cpp:103:36: note: add new stmt: MEM <vector(2) long unsigned int> [(const uint8_t * *)&r] = vect_r0_57.1301_1000;
+src/simd/autovec.cpp:103:36: note: vectorizing stmts using SLP.
+src/simd/autovec.cpp:103:36: optimized: basic block part vectorized using 32 byte vectors
+src/simd/autovec.cpp:103:36: note: ***** The result for vector mode V32QI would be the same
+src/simd/autovec.cpp:130:10: note: ***** Analysis failed with vector mode VOID
+/usr/include/c++/13/bits/stl_construct.h:119:7: missed: couldn't vectorize loop
+/usr/include/c++/13/bits/stl_construct.h:119:7: missed: not vectorized: control flow in loop.
+/usr/include/c++/13/bits/stl_uninitialized.h:113:5: note: vectorized 0 loops in function.
+/usr/include/c++/13/bits/stl_uninitialized.h:113:5: missed: splitting region at control altering definition _29 = std::__cxx11::basic_string<char>::_M_create (__cur_55, &__dnew, 0);
+/usr/include/c++/13/bits/char_traits.h:399:25: missed: statement clobbers memory: _25 = __builtin_strlen (_16);
+/usr/include/c++/13/bits/basic_string.tcc:229:13: missed: not vectorized: statement can throw an exception: _29 = std::__cxx11::basic_string<char>::_M_create (__cur_55, &__dnew, 0);
+/usr/include/c++/13/bits/basic_string.tcc:229:13: note: ***** Analysis failed with vector mode V4DI
+/usr/include/c++/13/bits/basic_string.tcc:229:13: note: ***** Skipping vector mode V32QI, which would repeat the analysis for V4DI
+/usr/include/c++/13/bits/basic_string.tcc:229:13: missed: splitting region at dominance boundary bb8
+/usr/include/c++/13/bits/basic_string.tcc:229:13: note: ***** Analysis failed with vector mode VOID
+/usr/include/c++/13/bits/basic_string.tcc:229:13: missed: splitting region at dominance boundary bb12
+/usr/include/c++/13/bits/basic_string.h:250:31: note: ***** Analysis failed with vector mode V4DI
+/usr/include/c++/13/bits/basic_string.h:250:31: note: ***** Skipping vector mode V32QI, which would repeat the analysis for V4DI
+/usr/include/c++/13/bits/basic_string.h:250:31: missed: splitting region at dominance boundary bb13
+/usr/include/c++/13/bits/char_traits.h:435:49: missed: statement clobbers memory: __builtin_memcpy (_2, _16, _25);
+/usr/include/c++/13/bits/basic_string.h:223:28: note: ***** Analysis failed with vector mode V4DI
+/usr/include/c++/13/bits/basic_string.h:223:28: note: ***** Skipping vector mode V32QI, which would repeat the analysis for V4DI
+/usr/include/c++/13/bits/basic_string.h:223:28: missed: splitting region at loop 1 exit at bb26
+/usr/include/c++/13/bits/stl_uninitialized.h:119:19: note: ***** Analysis failed with vector mode V4DI
+/usr/include/c++/13/bits/stl_uninitialized.h:119:19: note: ***** Skipping vector mode V32QI, which would repeat the analysis for V4DI
+/usr/include/c++/13/bits/stl_uninitialized.h:119:19: missed: splitting region at dominance boundary bb14
+/usr/include/c++/13/bits/stl_uninitialized.h:119:19: note: ***** Analysis failed with vector mode VOID
+/usr/include/c++/13/bits/stl_uninitialized.h:119:19: missed: splitting region at dominance boundary bb22
+/usr/include/c++/13/bits/stl_uninitialized.h:121:11: note: ***** Analysis failed with vector mode VOID
+/usr/include/c++/13/bits/stl_uninitialized.h:121:11: missed: splitting region at dominance boundary bb4
+/usr/include/c++/13/bits/stl_uninitialized.h:121:11: note: ***** Analysis failed with vector mode VOID
+/usr/include/c++/13/bits/stl_uninitialized.h:121:11: missed: splitting region at dominance boundary bb16
+/usr/include/c++/13/bits/basic_string.h:646:28: missed: not vectorized: statement can throw an exception: std::__throw_logic_error ("basic_string: construction from null is not valid");
+/usr/include/c++/13/bits/basic_string.h:646:28: note: ***** Analysis failed with vector mode VOID
+/usr/include/c++/13/bits/stl_uninitialized.h:123:7: missed: statement clobbers memory: _1 = __builtin_eh_pointer (1);
+/usr/include/c++/13/bits/stl_uninitialized.h:123:7: missed: statement clobbers memory: __cxa_begin_catch (_1);
+/usr/include/c++/13/bits/stl_uninitialized.h:126:4: missed: not vectorized: statement can throw an exception: __cxa_rethrow ();
+/usr/include/c++/13/bits/stl_uninitialized.h:123:7: missed: statement clobbers memory: __cxa_end_catch ();
+/usr/include/c++/13/bits/basic_string.h:804:19: missed: statement clobbers memory: std::__cxx11::basic_string<char>::_M_dispose (__first_17);
+/usr/include/c++/13/bits/stl_construct.h:162:4: note: ***** Analysis failed with vector mode VOID
+src/simd/autovec.cpp:120:26: missed: splitting region at control altering definition _27 = operator new (32);
+/usr/include/c++/13/bits/new_allocator.h:151:48: missed: not vectorized: statement can throw an exception: _27 = operator new (32);
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: ***** Analysis succeeded with vector mode V4DI
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: SLPing BB part
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: Costing subgraph: 
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: node 0x5366f98 (max_nunits=2, refcnt=1) vector(2) long unsigned int
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: op template: MEM[(struct _Vector_impl_data *)_3(D)]._M_start = 0B;
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: 	stmt 0 MEM[(struct _Vector_impl_data *)_3(D)]._M_start = 0B;
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: 	stmt 1 MEM[(struct _Vector_impl_data *)_3(D)]._M_finish = 0B;
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: 	children 0x5367018
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: node (constant) 0x5367018 (max_nunits=1, refcnt=1) vector(2) long unsigned int
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: 	{ 0B, 0B }
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: Cost model analysis: 
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: Cost model analysis for part in loop 0:
+  Vector cost: 28
+  Scalar cost: 32
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: Basic block will be vectorized using SLP
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: Vectorizing SLP tree:
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: node 0x5366f98 (max_nunits=2, refcnt=1) vector(2) long unsigned int
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: op template: MEM[(struct _Vector_impl_data *)_3(D)]._M_start = 0B;
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: 	stmt 0 MEM[(struct _Vector_impl_data *)_3(D)]._M_start = 0B;
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: 	stmt 1 MEM[(struct _Vector_impl_data *)_3(D)]._M_finish = 0B;
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: 	children 0x5367018
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: node (constant) 0x5367018 (max_nunits=1, refcnt=1) vector(2) long unsigned int
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: 	{ 0B, 0B }
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: ------>vectorizing SLP node starting from: MEM[(struct _Vector_impl_data *)_3(D)]._M_start = 0B;
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: vect_is_simple_use: operand 0B, type of def: constant
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: transform store. ncopies = 1
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: create vector_type-pointer variable to type: vector(2) long unsigned int  vectorizing a pointer ref: MEM[(struct _Vector_impl_data *)_3(D)]._M_start
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: created vectp.1392_31
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: add new stmt: MEM <vector(2) long unsigned int> [(struct basic_string * *)vectp.1392_31] = { 0, 0 };
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: vectorizing stmts using SLP.
+/usr/include/c++/13/bits/stl_vector.h:100:4: optimized: basic block part vectorized using 32 byte vectors
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: ***** The result for vector mode V32QI would be the same
+/usr/include/c++/13/bits/stl_vector.h:100:4: missed: splitting region at dominance boundary bb3
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: ***** Analysis failed with vector mode VOID
+/usr/include/c++/13/bits/stl_vector.h:100:4: missed: splitting region at control altering definition _22 = std::__do_uninit_copy<const char* const*, std::__cxx11::basic_string<char>*> (&D.54206, &MEM <const char * const[1]> [(void *)&D.54206 + 8B], _27);
+/usr/include/c++/13/bits/stl_uninitialized.h:137:32: missed: not vectorized: statement can throw an exception: _22 = std::__do_uninit_copy<const char* const*, std::__cxx11::basic_string<char>*> (&D.54206, &MEM <const char * const[1]> [(void *)&D.54206 + 8B], _27);
+/usr/include/c++/13/bits/stl_uninitialized.h:137:32: note: ***** Analysis failed with vector mode V4DI
+/usr/include/c++/13/bits/stl_uninitialized.h:137:32: note: ***** Skipping vector mode V32QI, which would repeat the analysis for V4DI
+/usr/include/c++/13/bits/stl_uninitialized.h:137:32: missed: splitting region at dominance boundary bb5
+/usr/include/c++/13/bits/stl_uninitialized.h:137:32: note: ***** Analysis failed with vector mode VOID
+/usr/include/c++/13/bits/stl_uninitialized.h:137:32: missed: splitting region at dominance boundary bb4
+/usr/include/c++/13/bits/new_allocator.h:172:26: missed: statement clobbers memory: operator delete (_8, _28);
+/usr/include/c++/13/bits/new_allocator.h:172:26: note: ***** Analysis failed with vector mode V4DI
+/usr/include/c++/13/bits/new_allocator.h:172:26: note: ***** Skipping vector mode V32QI, which would repeat the analysis for V4DI
+src/simd/autovec.cpp:120:58: note: ***** Analysis failed with vector mode V4DI
+src/simd/autovec.cpp:120:58: note: ***** Skipping vector mode V32QI, which would repeat the analysis for V4DI

@@ -32,7 +32,7 @@ void run_reference(Op op, const Image &src, Image &out, Workspace &ws);
 // Backend tables, one per backend library (each defined in src/<backend>/backend.cpp).
 const Backend &seq_backend();
 const Backend &autovec_backend();
-const Backend &simd_backend(); // NEON on arm64 (AVX2 on x86-64: not written yet)
+const Backend &simd_backend(); // NEON on arm64, AVX2 on x86-64
 const Backend &omp_backend();
 
 // Full CLI driver. Returns the process exit code.
