@@ -18,7 +18,17 @@ Raw times are only comparable within one machine. Speedups are always vs `seq` o
 
 ## wsl-x86 (Person B)
 
-TODO: CPU model, core count, RAM, Windows + WSL2 kernel, Ubuntu version, gcc version, Open MPI version.
+| Item | Value |
+|---|---|
+| CPU | AMD Ryzen 5 7520U with Radeon Graphics, 4 physical cores / 8 logical CPUs |
+| RAM | 16 GB installed (15.2 GB usable per Windows system information) |
+| OS | Ubuntu 24.04.5 LTS on WSL2; Windows 11 Home 26H2 (Build 26300.10075; registry `ProductName` reports `Windows 10 Home`) |
+| WSL2 kernel | `6.18.58.1-microsoft-standard-WSL2` |
+| Compiler | GCC / G++ 13.3.0 |
+| CMake | 3.28.3 |
+| MPI | Open MPI 4.1.6 |
+| AC power | Online (plugged in, 27% charging) |
+| Flags | `-O3 -ffp-contract=off` for all targets; `-march=native` only on simd/autovec |
 
 ## colab-t4
 
