@@ -67,8 +67,9 @@ for section in $SECTIONS; do
       done
     done
     ;;
-  sync) # false sharing vs padded vs reduction vs atomic
-    for v in false_sharing padded padded64 reduction atomic static; do
+  sync) # false sharing, volatile stores, padding, reduction and atomic
+      for v in false_sharing padded padded64 false_sharing_volatile padded_volatile \
+        reduction atomic static; do
       for t in $THREADS; do
         run pagp_omp --gen 4096x4096 --op gray --variant "$v" --threads "$t"
       done

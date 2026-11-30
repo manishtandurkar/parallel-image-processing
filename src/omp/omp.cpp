@@ -5,6 +5,7 @@
 //   padded         per-thread counters each on its own cache line (128 B: Apple M-series lines are
 //                  128 B, x86 lines are 64 B, so 128 is safe on both)
 //   padded64       counters 64 B apart: enough on x86, still false sharing on 128 B lines
+//   false_sharing_volatile / padded_volatile: packed or 64 B-spaced volatile long counters
 //   reduction      reduction(+:count)
 //   atomic         one shared counter, #pragma omp atomic per pixel
 #include <omp.h>
@@ -27,7 +28,8 @@ constexpr int kCacheLine = 128;
 std::vector<std::string> variants(Op op) {
   if (op == Op::Gray)
     return {"static", "dynamic",  "guided",    "false_sharing",
-            "padded", "padded64", "reduction", "atomic"};
+            "padded", "padded64", "false_sharing_volatile",
+            "padded_volatile", "reduction", "atomic"};
   return {"static", "dynamic", "guided"};
 }
 
@@ -43,7 +45,44 @@ bool set_schedule(const std::string &v) {
   return true;
 }
 
+void gray_counting_volatile(bool padded, const uint8_t *rgb, uint8_t *out, int w, int h) {
+  struct PackedVolatile {
+    volatile long v = 0;
+  };
+  struct alignas(64) PaddedVolatile {
+    volatile long v = 0;
+  };
+  static_assert(sizeof(PaddedVolatile) == 64);
+
+  int nt = omp_get_max_threads();
+  std::vector<PackedVolatile> packed(nt);
+  std::vector<PaddedVolatile> padded_counters(nt);
+#pragma omp parallel
+  {
+    int t = omp_get_thread_num();
+    volatile long *counter = padded ? &padded_counters[t].v : &packed[t].v;
+#pragma omp for schedule(static)
+    for (int y = 0; y < h; ++y)
+      for (int x = 0; x < w; ++x) {
+        size_t i = size_t(y) * w + x;
+        uint8_t g = px::gray(rgb + 3 * i);
+        out[i] = g;
+        if (g >= kBright)
+          ++*counter;
+      }
+  }
+  long total = 0;
+  for (int t = 0; t < nt; ++t)
+    total += padded ? padded_counters[t].v : packed[t].v;
+  volatile long sink = total;
+  (void)sink;
+}
+
 void gray_counting(const std::string &v, const uint8_t *rgb, uint8_t *out, int w, int h) {
+  if (v == "false_sharing_volatile" || v == "padded_volatile") {
+    gray_counting_volatile(v == "padded_volatile", rgb, out, w, h);
+    return;
+  }
   int nt = omp_get_max_threads();
   volatile long sink = 0;
   if (v == "false_sharing" || v == "padded" || v == "padded64") {
