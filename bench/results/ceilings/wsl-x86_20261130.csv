@@ -1,0 +1,7 @@
+machine,kind,threads,value,unit
+wsl-x86,triad_bw,1,10.47,GB/s
+wsl-x86,peak_flops,1,15.13,GFLOP/s
+wsl-x86,triad_bw,4,10.13,GB/s
+wsl-x86,peak_flops,4,45.75,GFLOP/s
+wsl-x86,triad_bw,8,9.70,GB/s
+wsl-x86,peak_flops,8,63.18,GFLOP/s

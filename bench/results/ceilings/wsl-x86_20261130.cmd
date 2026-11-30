@@ -1,0 +1,1 @@
+cmake -S . -B /tmp/pagp-roofline-build -DCMAKE_BUILD_TYPE=Release -DPAGP_SIMD=OFF -DPAGP_OMP=ON -DPAGP_MPI=OFF -DPAGP_CUDA=OFF -DPAGP_ACC=OFF && cmake --build /tmp/pagp-roofline-build --target pagp_ceilings --parallel 4 && /tmp/pagp-roofline-build/pagp_ceilings --machine wsl-x86 --threads 1,4,8 --csv bench/results/ceilings/wsl-x86_20261130.csv
