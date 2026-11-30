@@ -73,6 +73,8 @@ def load(machine):
     paths = sorted(glob.glob(f"bench/results/{machine}_*.csv"))
     df = pd.concat([pd.read_csv(p).assign(src=p) for p in paths], ignore_index=True)
     df = df[df.machine == machine].copy()
+    if (df.reps == 10).any():
+        df = df[df.reps == 10].copy()
     df["size"] = df.width.astype(str) + "x" + df.height.astype(str)
     df["workers_n"] = pd.to_numeric(df.workers, errors="coerce")
     df["e2e_ms"] = df.median_ms + df.h2d_ms.fillna(0) + df.d2h_ms.fillna(0)
@@ -203,6 +205,59 @@ def main():
                   f"{seq['pipeline'] / base.e2e_ms:.1f}x seq †); transfers "
                   f"{r.h2d_ms + r.d2h_ms:.2f} vs {base.h2d_ms + base.d2h_ms:.2f} ms."]
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+    if glob.glob("bench/results/wsl-x86_*.csv") and a.cpu_machine != "wsl-x86":
+        wsl = load("wsl-x86")
+        ws = wsl[(wsl.backend == "seq") & (wsl.variant == "naive") & (wsl["size"] == a.size)]
+        w_seq_by_src = {src: dict(zip(g.op, g.median_ms)) for src, g in ws.groupby("src")}
+        w_main_src = wsl[wsl.backend == "omp"].src.iloc[-1]
+        lines += [
+            "",
+            f"## Secondary CPU machine: wsl-x86, {a.size}",
+            "",
+            f"Separate machine (AMD Ryzen 5 7520U, 4 physical / 8 logical cores, WSL2 Ubuntu). "
+            f"Speedups compare against `wsl-x86` seq in the same result file (main CPU sweep seq "
+            f"{a.size} pipeline: {w_seq_by_src[w_main_src]['pipeline']:.2f} ms); raw times are not "
+            "comparable with `mac-m5`.",
+            "",
+            "| " + " | ".join(head) + " |",
+            "|" + "|".join(["---"] * 4 + ["---:"] * (len(head) - 4)) + "|",
+        ]
+        w_per_op = []
+        for name, model, src, drv in BACKENDS:
+            if name in GPU:
+                continue
+            if name == "simd":
+                model, src = "AVX2 intrinsics", ["src/simd/avx2.cpp"]
+            cfg = best_config(wsl, name, a.size)
+            if cfg is None:
+                continue
+            conf = cfg.variant
+            if name in ("omp", "mpi"):
+                conf += f", {int(cfg.workers_n)} {'threads' if name == 'omp' else 'ranks'}"
+            ops = {op: op_row(wsl, cfg, op, a.size) for op in OPS}
+            wseq = w_seq_by_src.get(cfg.src, w_seq_by_src[w_main_src])
+            t = f"{cfg.median_ms:.2f}"
+            sp = f"{wseq['pipeline'] / cfg.median_ms:.2f}x"
+            gm = [math.log(wseq[o] / ops[o].median_ms) for o in OPS if ops[o] is not None]
+            gms = f"{math.exp(sum(gm) / len(gm)):.2f}x"
+            eff = f"{wseq['pipeline'] / cfg.median_ms / cfg.workers_n:.0%}" if name in ("omp", "mpi") else ""
+            own = sloc(src)
+            lines.append("| " + " | ".join([
+                name, model, "wsl-x86", conf, t, sp, eff, gms, str(own),
+                "" if name == "seq" else f"{own / seq_sloc:.1f}x", str(sloc(drv)),
+                str(directives(src)) if name == "omp" else "",
+            ]) + " |")
+            w_per_op.append([f"{name} ({conf})"] + [
+                "" if ops[op] is None else f"{wseq[op] / ops[op].median_ms:.2f}x" for op in OPS
+            ])
+        lines += [
+            "",
+            "### Speedup per op on wsl-x86",
+            "",
+            "| backend | " + " | ".join(OPS) + " |",
+            "|---|" + "---:|" * len(OPS),
+        ]
+        lines += ["| " + " | ".join(r) + " |" for r in w_per_op]
     Path(a.out).write_text("\n".join(lines) + "\n")
     print(a.out)
 

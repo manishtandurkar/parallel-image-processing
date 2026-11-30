@@ -91,3 +91,37 @@ The spec fixes tolerance only for the single filters (gray/sobel exact, blur <= 
 fused keep a tolerance of 1 in `src/core/runner.cpp` (a +-1 blur difference could in principle
 grow through Sobel), but every backend measured max_abs_diff = 0 on every op and size in every
 result CSV, so in practice all backends are bit-exact with seq.
+
+## 5. wsl-x86 / ARM vs x86 (Ryzen 5 7520U vs Apple M5)
+
+Sources: `bench/results/wsl-x86_20261130-132006.csv`, `bench/results/wsl-x86_mpi_20261130-141807.csv`,
+`report/tables/wsl-x86_compare.md`, `report/tables/wsl-x86_counters.md`, and `report/figs/wsl-x86/`.
+Raw times are never compared directly across `mac-m5` and `wsl-x86`; speedups are always relative
+to each machine's own `seq` baseline.
+
+- **AVX2 vs NEON speedups (4096²):** On `wsl-x86`, hand-written AVX2 (`pagp_simd`) achieves
+  4.81× on `pipeline` (115.22 vs 553.87 ms), 5.06× on `fused`, 6.63× on `sobel`, 5.65× on `blur2d`,
+  3.02× on `blur_sep`, and 2.70× on `gray`. Compiler auto-vectorization (`pagp_autovec`, GCC 13.3)
+  reaches 4.01× on `pipeline` and 5.37× on `sobel`. By contrast, on `mac-m5`, NEON reaches 2.61× on
+  `pipeline` and 5.05× on `sobel`, with `gray` at 1.01× (where `seq` is already memory/auto-vec
+  limited).
+- **OpenMP scaling & schedules:** Ryzen 5 7520U has 4 homogeneous physical cores (8 SMT threads),
+  so there is no P/E-core imbalance like on `mac-m5` (4P+6E). `static`, `dynamic`, and `guided`
+  scale similarly up to 4 threads, with modest SMT gains from 4 to 8 threads (`omp static` at 8t
+  reaches 3.03× on 4096² `pipeline`, 3.65× on `gray`, 3.67× on `sobel`).
+- **MPI scaling, oversubscription, and Sobel check:** Open MPI 4.1.6 on `wsl-x86` defaults slots to
+  4 physical cores, so `np=6` and `np=8` require `OMPI_MCA_rmaps_base_oversubscribe=1`. On
+  7680×4320 Sobel, `wsl-x86` scales smoothly from 1 to 6 ranks (`501.57 -> 291.37 -> 183.47 ->
+  161.67 ms` `blocking`; `531.54 -> 142.02 ms` `overlap` at 8 ranks)—the `mac-m5` `np=4` Sobel
+  buffer-aliasing cliff does **not** reproduce on x86. At `np=8`, `blocking` regresses
+  (`190.16–201.01 ms`, `comm_ms=74.29–77.96 ms`) due to SMT oversubscription, while `overlap`
+  keeps `comm_ms` at `34.73–35.18 ms`.
+- **False sharing on x86 (4096² `gray`):** `false_sharing` (atomic packed) is 3.04× slower than
+  `padded64` at 4 threads (`196.42` vs `64.60 ms`) and 3.16× slower at 8 threads (`124.71` vs
+  `39.47 ms`), confirming 64 B cache-line bouncing. With volatile stores, `false_sharing_volatile`
+  scales up to 4 threads (`62.72 ms`) then degrades at 6–8 threads (`69.80 -> 77.84 ms`), while
+  `padded_volatile` keeps scaling (`42.22 -> 40.34 ms`, 1.93× faster at 8 threads).
+- **Hardware counters (`perf stat`, 4096²):** `seq blur2d/naive` already gets a 6.55% cache-miss
+  rate (5-row sliding window fits in L1/L2), whereas `seq blur2d/tiled` increases cache misses to
+  20.37% and branches by 4.9× (822.1 ms for both). `pagp_simd` cuts executed instructions by
+  3.1–4.4× across `blur2d`, `blur_sep`, and `sobel`.

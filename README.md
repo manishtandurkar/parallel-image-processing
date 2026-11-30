@@ -15,7 +15,7 @@ The filters are the vehicle; the point of the project is the **measured analysis
 |----------------|-------------------------------------------------|----------------------|---------------|
 | `pagp_seq`     | Sequential reference (source of truth)          | Mac, WSL             | Done          |
 | `pagp_autovec` | Vectorizer-friendly scalar code (compiler SIMD) | Mac, WSL             | Done          |
-| `pagp_simd`    | Hand-written intrinsics: NEON (arm64) / AVX2 (x86-64) | Mac, WSL       | NEON done, AVX2 to do (WSL) |
+| `pagp_simd`    | Hand-written intrinsics: NEON (arm64) / AVX2 (x86-64) | Mac, WSL       | Done (NEON on Mac, AVX2 on WSL) |
 | `pagp_omp`     | OpenMP multithreading                           | Mac, WSL             | Done          |
 | `pagp_mpi`     | MPI row-block decomposition + halo exchange     | Mac, WSL             | Done          |
 | `pagp_cuda`    | CUDA kernels (naive / tiled / const / fused)    | Google Colab T4      | Done          |
@@ -111,8 +111,8 @@ Variants available today:
 |-----------|----------|
 | `seq`     | `naive`; `blur2d` also has `tiled` (cache blocking) |
 | `autovec` | `autovec` |
-| `simd`    | `neon` |
-| `omp`     | `static`, `dynamic`, `guided`; `gray` also has `false_sharing`, `padded` (128 B), `padded64`, `reduction`, `atomic` |
+| `simd`    | `neon` (arm64), `avx2` (x86-64) |
+| `omp`     | `static`, `dynamic`, `guided`; `gray`: `false_sharing`, `padded`, `padded64`, `false_sharing_volatile`, `padded_volatile`, `reduction`, `atomic` |
 | `mpi`     | `blocking` (`MPI_Sendrecv`), `overlap` (`Isend`/`Irecv` + interior compute); run with `mpirun -np N` |
 | `cuda`    | `naive`, `const`, `tiled`; `fused` op is `tiled` only; add `--pinned` for pinned host memory |
 | `acc`     | `parallel`, `kernels`, `kernels_indep`, `copy` (`pagp_acc` = GPU, `pagp_acc_mc` = multicore) |
@@ -179,7 +179,7 @@ load-balancing findings, not a bug.
 include/pagp/     shared headers: image, filter spec, CLI, timer, CSV, validation, backend interface
 src/core/         image I/O, CLI parsing, CSV, validation, shared runner (main driver)
 src/seq/          sequential reference
-src/simd/         autovec.cpp, neon.cpp (avx2.cpp to do)
+src/simd/         autovec.cpp, neon.cpp, avx2.cpp
 src/omp/          OpenMP backend
 src/mpi/          MPI backend (own driver: collective timing, comm_ms)
 src/cuda/         CUDA kernels (built on Colab)

@@ -20,6 +20,8 @@ RESULTS = Path("bench/results")
 FILES = {
     "cpu": "mac-m5_20261109-120226.csv",
     "mpi": "mac-m5_mpi_20261121-193154.csv",
+    "wsl_cpu": "wsl-x86_20261130-132006.csv",
+    "wsl_mpi": "wsl-x86_mpi_20261130-141807.csv",
     "cuda": "colab-t4_cuda_20261109-070232.csv",
     "pinned": "colab-t4_cuda_20261128-060544.csv",
 }
@@ -41,16 +43,16 @@ def time(d, backend, variants, op, w=4096, h=4096, workers=None):
     return float("nan")
 
 
-def speedup_table(cpu, mpi):
+def speedup_table(cpu, mpi, simd_variant="neon", workers="10"):
     rows = []
     for op in OPS:
         seq, seq_mpi = time(cpu, "seq", ["naive"], op), time(mpi, "seq", ["naive"], op)
         rows.append({
             "op": op, "seq_ms": seq,
             "autovec": seq / time(cpu, "autovec", ["autovec"], op),
-            "simd": seq / time(cpu, "simd", ["neon"], op),
-            "omp": seq / time(cpu, "omp", ["static"], op, workers="10"),
-            "mpi": seq_mpi / time(mpi, "mpi", ["overlap", "blocking"], op, workers="10"),
+            "simd": seq / time(cpu, "simd", [simd_variant], op),
+            "omp": seq / time(cpu, "omp", ["static"], op, workers=workers),
+            "mpi": seq_mpi / time(mpi, "mpi", ["overlap", "blocking"], op, workers=workers),
         })
     return rows
 
@@ -157,8 +159,11 @@ def main():
     ap.add_argument("--out", default="report/dashboard.html")
     args = ap.parse_args()
 
-    cpu, mpi, cuda, pinned = (load(n) for n in ["cpu", "mpi", "cuda", "pinned"])
-    sp = speedup_table(cpu, mpi)
+    cpu, mpi, wsl_cpu, wsl_mpi, cuda, pinned = (
+        load(n) for n in ["cpu", "mpi", "wsl_cpu", "wsl_mpi", "cuda", "pinned"]
+    )
+    sp = speedup_table(cpu, mpi, simd_variant="neon", workers="10")
+    wsl_sp = speedup_table(wsl_cpu, wsl_mpi, simd_variant="avx2", workers="8")
     pipe = next(r for r in sp if r["op"] == "pipeline")
     names = {"autovec": "auto-vectorization", "simd": "NEON SIMD", "omp": "OpenMP (10 threads)",
              "mpi": "MPI (10 ranks)"}
@@ -169,6 +174,7 @@ def main():
     big = pin[-1]
     nrows, worst = validation()
     vmax = max(r[k] for r in sp for k in names)
+    wsl_vmax = max(r[k] for r in wsl_sp for k in names)
 
     tiles = "".join(
         f'<div class="card tile"><span class="label">{label}</span><span class="num">{x(pipe[k])}'
@@ -184,6 +190,9 @@ def main():
     sp_rows = "".join(
         f"<tr><td>{r['op']}</td><td>{r['seq_ms']:.2f}</td>"
         + "".join(cell(r[k], vmax) for k in names) + "</tr>" for r in sp)
+    wsl_sp_rows = "".join(
+        f"<tr><td>{r['op']}</td><td>{r['seq_ms']:.2f}</td>"
+        + "".join(cell(r[k], wsl_vmax) for k in names) + "</tr>" for r in wsl_sp)
     gpu_tab = "".join(
         f"<tr><td>{r['op']}{' (tiled)' if r['variant'] == 'tiled' else ''}</td><td>{r['h2d']:.1f}</td>"
         f"<td>{r['kernel']:.1f}</td><td>{r['d2h']:.1f}</td><td>{r['total']:.1f}</td>"
@@ -237,6 +246,26 @@ def main():
          "MPI time split into compute and communication. Communication grows with the number of ranks.")}
     {fig("figs/mac-m5/sync_counters.png", "False sharing and synchronization counters",
          "False sharing: per-thread counters packed together vs padded to 128 bytes (the M5's cache line).")}
+  </div>
+</section>
+
+<section>
+  <h2>Speedup by filter, 4096×4096 (WSL2 x86 — Ryzen 5 7520U)</h2>
+  <p class="note">Separate machine (4 physical / 8 logical cores, WSL2 Ubuntu). Speedups are vs
+  <code>wsl-x86</code> sequential in the same result file; raw times are not comparable with Mac M5.</p>
+  <div class="card tablewrap"><table>
+    <thead><tr><th>Filter</th><th>Sequential (ms)</th><th>Auto-vectorized</th><th>AVX2 SIMD</th>
+    <th>OpenMP, 8 threads</th><th>MPI, 8 ranks</th></tr></thead>
+    <tbody>{wsl_sp_rows}</tbody></table></div>
+  <div class="grid2">
+    {fig("figs/wsl-x86/strong_speedup_7680x4320.png", "WSL2 x86 OpenMP strong scaling speedup",
+         "OpenMP on Ryzen 5 7520U (4c/8t): scales smoothly to 4 physical cores, with modest SMT gain to 8.")}
+    {fig("figs/wsl-x86/mpi_strong_speedup_7680x4320.png", "WSL2 x86 MPI strong scaling speedup",
+         "MPI on Ryzen 5 7520U: smooth scaling through 6 ranks (no np=4 Sobel cliff); blocking regresses at 8 ranks under SMT oversubscription.")}
+    {fig("figs/wsl-x86/mpi_comm_7680x4320.png", "WSL2 x86 MPI compute vs communication",
+         "MPI compute and communication time by rank count on wsl-x86.")}
+    {fig("figs/wsl-x86/sync_counters.png", "WSL2 x86 false sharing and synchronization counters",
+         "False sharing on x86 (64 B cache lines): padded64 fixes atomic false sharing (3.16× faster at 8t) and padded_volatile beats packed volatile at 6–8t (1.93× faster at 8t).")}
   </div>
 </section>
 

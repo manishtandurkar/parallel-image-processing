@@ -54,7 +54,7 @@ code { font-size: 0.92em; }
 
 <section aria-label="Pipeline speedup at 4096 squared">
   <h2>Pipeline speedup over sequential, 4096×4096</h2>
-  <div class="tiles"><div class="card tile"><span class="label">Auto-vectorized</span><span class="num">2.10×</span><span class="foot">1 core, compiler SIMD</span></div><div class="card tile"><span class="label">NEON SIMD</span><span class="num">2.61×</span><span class="foot">1 core, 16 pixels per instruction</span></div><div class="card tile"><span class="label">OpenMP</span><span class="num">4.54×</span><span class="foot">10 threads, static schedule</span></div><div class="card tile"><span class="label">MPI</span><span class="num">2.96×</span><span class="foot">10 ranks, overlapped halo exchange</span></div><div class="card tile"><span class="label">Correctness</span><span class="num">872</span><span class="foot">result rows, largest pixel difference vs sequential: <b class="ok">0</b></span></div></div>
+  <div class="tiles"><div class="card tile"><span class="label">Auto-vectorized</span><span class="num">2.10×</span><span class="foot">1 core, compiler SIMD</span></div><div class="card tile"><span class="label">NEON SIMD</span><span class="num">2.61×</span><span class="foot">1 core, 16 pixels per instruction</span></div><div class="card tile"><span class="label">OpenMP</span><span class="num">4.54×</span><span class="foot">10 threads, static schedule</span></div><div class="card tile"><span class="label">MPI</span><span class="num">2.96×</span><span class="foot">10 ranks, overlapped halo exchange</span></div><div class="card tile"><span class="label">Correctness</span><span class="num">1,684</span><span class="foot">result rows, largest pixel difference vs sequential: <b class="ok">0</b></span></div></div>
 </section>
 
 <section>
@@ -75,6 +75,22 @@ code { font-size: 0.92em; }
     <figure class="card"><img src="figs/mac-m5/mpi_strong_speedup_7680x4320.png" alt="MPI strong scaling speedup by rank count" loading="lazy"><figcaption>MPI: best around 8 ranks. The pipeline dip at 4 ranks is one rank's Sobel step running 4x slower because of where its buffers sit in memory, not communication (report/findings.md).</figcaption></figure>
     <figure class="card"><img src="figs/mac-m5/mpi_comm_7680x4320.png" alt="MPI compute and communication time by rank count" loading="lazy"><figcaption>MPI time split into compute and communication. Communication grows with the number of ranks.</figcaption></figure>
     <figure class="card"><img src="figs/mac-m5/sync_counters.png" alt="False sharing and synchronization counters" loading="lazy"><figcaption>False sharing: per-thread counters packed together vs padded to 128 bytes (the M5's cache line).</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2>Speedup by filter, 4096×4096 (WSL2 x86 — Ryzen 5 7520U)</h2>
+  <p class="note">Separate machine (4 physical / 8 logical cores, WSL2 Ubuntu). Speedups are vs
+  <code>wsl-x86</code> sequential in the same result file; raw times are not comparable with Mac M5.</p>
+  <div class="card tablewrap"><table>
+    <thead><tr><th>Filter</th><th>Sequential (ms)</th><th>Auto-vectorized</th><th>AVX2 SIMD</th>
+    <th>OpenMP, 8 threads</th><th>MPI, 8 ranks</th></tr></thead>
+    <tbody><tr><td>gray</td><td>130.20</td><td style="background: color-mix(in srgb, var(--accent) 18%, transparent)">3.31×</td><td style="background: color-mix(in srgb, var(--accent) 14%, transparent)">2.70×</td><td style="background: color-mix(in srgb, var(--accent) 21%, transparent)">3.65×</td><td style="background: color-mix(in srgb, var(--accent) 9%, transparent)">2.15×</td></tr><tr><td>blur2d</td><td>805.55</td><td style="background: color-mix(in srgb, var(--accent) 31%, transparent)">4.89×</td><td style="background: color-mix(in srgb, var(--accent) 37%, transparent)">5.65×</td><td style="background: color-mix(in srgb, var(--accent) 20%, transparent)">3.46×</td><td style="background: color-mix(in srgb, var(--accent) 20%, transparent)">3.47×</td></tr><tr><td>blur_sep</td><td>128.31</td><td style="background: color-mix(in srgb, var(--accent) 12%, transparent)">2.51×</td><td style="background: color-mix(in srgb, var(--accent) 16%, transparent)">3.02×</td><td style="background: color-mix(in srgb, var(--accent) 6%, transparent)">1.78×</td><td style="background: color-mix(in srgb, var(--accent) 13%, transparent)">2.60×</td></tr><tr><td>sobel</td><td>292.82</td><td style="background: color-mix(in srgb, var(--accent) 35%, transparent)">5.37×</td><td style="background: color-mix(in srgb, var(--accent) 45%, transparent)">6.63×</td><td style="background: color-mix(in srgb, var(--accent) 21%, transparent)">3.67×</td><td style="background: color-mix(in srgb, var(--accent) 17%, transparent)">3.17×</td></tr><tr><td>pipeline</td><td>553.87</td><td style="background: color-mix(in srgb, var(--accent) 24%, transparent)">4.01×</td><td style="background: color-mix(in srgb, var(--accent) 30%, transparent)">4.81×</td><td style="background: color-mix(in srgb, var(--accent) 16%, transparent)">3.03×</td><td style="background: color-mix(in srgb, var(--accent) 14%, transparent)">2.72×</td></tr><tr><td>fused</td><td>581.14</td><td style="background: color-mix(in srgb, var(--accent) 22%, transparent)">3.70×</td><td style="background: color-mix(in srgb, var(--accent) 32%, transparent)">5.06×</td><td style="background: color-mix(in srgb, var(--accent) 10%, transparent)">2.25×</td><td style="background: color-mix(in srgb, var(--accent) 17%, transparent)">3.10×</td></tr></tbody></table></div>
+  <div class="grid2">
+    <figure class="card"><img src="figs/wsl-x86/strong_speedup_7680x4320.png" alt="WSL2 x86 OpenMP strong scaling speedup" loading="lazy"><figcaption>OpenMP on Ryzen 5 7520U (4c/8t): scales smoothly to 4 physical cores, with modest SMT gain to 8.</figcaption></figure>
+    <figure class="card"><img src="figs/wsl-x86/mpi_strong_speedup_7680x4320.png" alt="WSL2 x86 MPI strong scaling speedup" loading="lazy"><figcaption>MPI on Ryzen 5 7520U: smooth scaling through 6 ranks (no np=4 Sobel cliff); blocking regresses at 8 ranks under SMT oversubscription.</figcaption></figure>
+    <figure class="card"><img src="figs/wsl-x86/mpi_comm_7680x4320.png" alt="WSL2 x86 MPI compute vs communication" loading="lazy"><figcaption>MPI compute and communication time by rank count on wsl-x86.</figcaption></figure>
+    <figure class="card"><img src="figs/wsl-x86/sync_counters.png" alt="WSL2 x86 false sharing and synchronization counters" loading="lazy"><figcaption>False sharing on x86 (64 B cache lines): padded64 fixes atomic false sharing (3.16× faster at 8t) and padded_volatile beats packed volatile at 6–8t (1.93× faster at 8t).</figcaption></figure>
   </div>
 </section>
 
@@ -117,7 +133,7 @@ code { font-size: 0.92em; }
   pixels; the sequential version is the reference.</figcaption></figure>
 </section>
 
-<footer>Generated 2026-11-28 by <code>scripts/dashboard.py</code> from
-<code>bench/results/mac-m5_20261109-120226.csv</code>, <code>bench/results/mac-m5_mpi_20261121-193154.csv</code>, <code>bench/results/colab-t4_cuda_20261109-070232.csv</code>, <code>bench/results/colab-t4_cuda_20261128-060544.csv</code> and the figures in
+<footer>Generated 2026-11-30 by <code>scripts/dashboard.py</code> from
+<code>bench/results/mac-m5_20261109-120226.csv</code>, <code>bench/results/mac-m5_mpi_20261121-193154.csv</code>, <code>bench/results/wsl-x86_20261130-132006.csv</code>, <code>bench/results/wsl-x86_mpi_20261130-141807.csv</code>, <code>bench/results/colab-t4_cuda_20261109-070232.csv</code>, <code>bench/results/colab-t4_cuda_20261128-060544.csv</code> and the figures in
 <code>report/figs/</code>.</footer>
 </main></body></html>
