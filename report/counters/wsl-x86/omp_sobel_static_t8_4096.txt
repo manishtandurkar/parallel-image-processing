@@ -1,0 +1,17 @@
+omp sobel/static 4096x4096 reps=5 median=76.883 ms min=70.997 ms
+
+ Performance counter stats for './build-wsl/pagp_omp --gen 4096x4096 --op sobel --variant static --threads 8 --reps 5':
+
+        7073052523      cycles:u                                                              
+        8212106216      instructions:u                   #    1.16  insn per cycle            
+          21884256      cache-references:u                                                    
+           1122064      cache-misses:u                   #    5.13% of all cache refs         
+         858147764      branches:u                                                            
+           3070547      branch-misses:u                  #    0.36% of all branches           
+
+       1.935234161 seconds time elapsed
+
+       5.658302000 seconds user
+       0.496480000 seconds sys
+
+

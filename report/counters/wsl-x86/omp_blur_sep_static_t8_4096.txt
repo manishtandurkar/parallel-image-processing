@@ -1,0 +1,17 @@
+omp blur_sep/static 4096x4096 reps=5 median=49.907 ms min=49.809 ms
+
+ Performance counter stats for './build-wsl/pagp_omp --gen 4096x4096 --op blur_sep --variant static --threads 8 --reps 5':
+
+        6096662256      cycles:u                                                              
+        8418697577      instructions:u                   #    1.38  insn per cycle            
+          98019378      cache-references:u                                                    
+           1231582      cache-misses:u                   #    1.26% of all cache refs         
+         743423199      branches:u                                                            
+            224760      branch-misses:u                  #    0.03% of all branches           
+
+       1.501739413 seconds time elapsed
+
+       3.644200000 seconds user
+       0.315756000 seconds sys
+
+

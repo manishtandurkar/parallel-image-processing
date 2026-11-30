@@ -1,0 +1,17 @@
+simd blur_sep/avx2 4096x4096 reps=5 median=40.283 ms min=39.179 ms
+
+ Performance counter stats for './build-wsl/pagp_simd --gen 4096x4096 --op blur_sep --reps 5':
+
+        1824576408      cycles:u                                                              
+        2676880541      instructions:u                   #    1.47  insn per cycle            
+          77789811      cache-references:u                                                    
+            961525      cache-misses:u                   #    1.24% of all cache refs         
+         153111157      branches:u                                                            
+            154914      branch-misses:u                  #    0.10% of all branches           
+
+       1.425645080 seconds time elapsed
+
+       1.028398000 seconds user
+       0.290634000 seconds sys
+
+

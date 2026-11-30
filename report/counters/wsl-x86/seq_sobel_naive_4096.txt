@@ -1,0 +1,17 @@
+seq sobel/naive 4096x4096 reps=5 median=276.356 ms min=252.397 ms
+
+ Performance counter stats for './build-wsl/pagp_seq --gen 4096x4096 --op sobel --reps 5':
+
+        4640639734      cycles:u                                                              
+        8151995902      instructions:u                   #    1.76  insn per cycle            
+          20627617      cache-references:u                                                    
+            900743      cache-misses:u                   #    4.37% of all cache refs         
+         841242213      branches:u                                                            
+            197061      branch-misses:u                  #    0.02% of all branches           
+
+       3.623542955 seconds time elapsed
+
+       2.981989000 seconds user
+       0.344652000 seconds sys
+
+

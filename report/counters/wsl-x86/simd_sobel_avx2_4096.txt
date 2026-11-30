@@ -1,0 +1,17 @@
+simd sobel/avx2 4096x4096 reps=5 median=26.763 ms min=25.504 ms
+
+ Performance counter stats for './build-wsl/pagp_simd --gen 4096x4096 --op sobel --reps 5':
+
+        1693399574      cycles:u                                                              
+        2353861342      instructions:u                   #    1.39  insn per cycle            
+          17153896      cache-references:u                                                    
+            517483      cache-misses:u                   #    3.02% of all cache refs         
+         145942734      branches:u                                                            
+            123462      branch-misses:u                  #    0.08% of all branches           
+
+       1.454750125 seconds time elapsed
+
+       0.914246000 seconds user
+       0.427148000 seconds sys
+
+

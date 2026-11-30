@@ -1,0 +1,17 @@
+seq blur2d/naive 4096x4096 reps=5 median=822.162 ms min=794.302 ms
+
+ Performance counter stats for './build-wsl/pagp_seq --gen 4096x4096 --op blur2d --reps 5':
+
+       11092765305      cycles:u                                                              
+       20601445185      instructions:u                   #    1.86  insn per cycle            
+          33618188      cache-references:u                                                    
+           2203019      cache-misses:u                   #    6.55% of all cache refs         
+         488951737      branches:u                                                            
+            175230      branch-misses:u                  #    0.04% of all branches           
+
+       7.250730092 seconds time elapsed
+
+       6.152813000 seconds user
+       0.527805000 seconds sys
+
+

@@ -1,0 +1,17 @@
+seq blur2d/tiled 4096x4096 reps=5 median=822.114 ms min=792.076 ms
+
+ Performance counter stats for './build-wsl/pagp_seq --gen 4096x4096 --op blur2d --variant tiled --reps 5':
+
+       11082541873      cycles:u                                                              
+       24748960212      instructions:u                   #    2.23  insn per cycle            
+          41289280      cache-references:u                                                    
+           8411664      cache-misses:u                   #   20.37% of all cache refs         
+        2386580073      branches:u                                                            
+           2050347      branch-misses:u                  #    0.09% of all branches           
+
+       6.971218067 seconds time elapsed
+
+       6.154681000 seconds user
+       0.277738000 seconds sys
+
+

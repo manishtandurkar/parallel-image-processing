@@ -1,0 +1,17 @@
+omp blur2d/static 4096x4096 reps=5 median=205.240 ms min=194.617 ms
+
+ Performance counter stats for './build-wsl/pagp_omp --gen 4096x4096 --op blur2d --variant static --threads 8 --reps 5':
+
+       19251542459      cycles:u                                                              
+       20670715265      instructions:u                   #    1.07  insn per cycle            
+          68464963      cache-references:u                                                    
+           2161527      cache-misses:u                   #    3.16% of all cache refs         
+         508478193      branches:u                                                            
+            266707      branch-misses:u                  #    0.05% of all branches           
+
+       2.662747065 seconds time elapsed
+
+      11.862183000 seconds user
+       0.362781000 seconds sys
+
+

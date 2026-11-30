@@ -1,0 +1,17 @@
+seq blur_sep/naive 4096x4096 reps=5 median=206.930 ms min=193.752 ms
+
+ Performance counter stats for './build-wsl/pagp_seq --gen 4096x4096 --op blur_sep --reps 5':
+
+        3700148626      cycles:u                                                              
+        8374897322      instructions:u                   #    2.26  insn per cycle            
+          82594714      cache-references:u                                                    
+           1088574      cache-misses:u                   #    1.32% of all cache refs         
+         731426063      branches:u                                                            
+            194003      branch-misses:u                  #    0.03% of all branches           
+
+       2.955509313 seconds time elapsed
+
+       2.244328000 seconds user
+       0.470647000 seconds sys
+
+
