@@ -103,6 +103,7 @@ if(PAGP_OMP)
 
   # Roofline ceilings (bandwidth, peak arithmetic rate); not a backend, see bench/ceilings.cpp.
   add_executable(pagp_ceilings bench/ceilings.cpp)
+  target_compile_options(pagp_ceilings PRIVATE ${PAGP_NATIVE_FLAGS})
   target_link_libraries(pagp_ceilings PRIVATE OpenMP::OpenMP_CXX)
 endif()
 

@@ -277,6 +277,9 @@ def main():
          "cores busy; the fused pipeline does the same work with about 4x fewer bytes.")}
     {fig("figs/mac-m5/throughput_vs_size.png", "Throughput in megapixels per second against image size",
          "Throughput in megapixels per second as the image grows.")}
+    {fig("figs/wsl-x86/roofline_7680x4320.png", "Roofline plot for the WSL2 x86 laptop",
+         "Roofline with measured wsl-x86 ceilings (about 10 GB/s at any thread count). The peak line "
+         "was measured without AVX2 and is too low; it will move up when the ceilings are re-run.")}
   </div>
 </section>
 

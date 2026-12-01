@@ -125,3 +125,10 @@ to each machine's own `seq` baseline.
   rate (5-row sliding window fits in L1/L2), whereas `seq blur2d/tiled` increases cache misses to
   20.37% and branches by 4.9× (822.1 ms for both). `pagp_simd` cuts executed instructions by
   3.1–4.4× across `blur2d`, `blur_sep`, and `sobel`.
+- **Roofline (`report/tables/wsl-x86_roofline.md`):** measured triad bandwidth is about 10 GB/s and
+  does not grow from 1 to 8 threads (Mac: 117-124 GB/s), so on this machine every multithreaded
+  op except `blur2d`, `sobel` and `fused` sits under the memory roof. Caveat: the WSL ceilings in
+  `bench/results/ceilings/wsl-x86_20261130.csv` were built without `-march=native` (dropped from
+  `pagp_ceilings` in f93bd08, restored since). The peak kernel's 12 accumulators of 8 floats then
+  need 24 SSE registers out of 16 and spill, so the 15 / 63 GFLOP/s peak is an underestimate;
+  re-run `pagp_ceilings` on WSL before quoting the peak or the % of peak figures.

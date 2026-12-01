@@ -268,6 +268,12 @@ def load_ceilings(machine):
     return {(r.kind, int(r.threads)): r.value for r in c.itertuples()}
 
 
+def simd_isa(df):
+    """'NEON' or 'AVX2', from the simd variant name in the results."""
+    v = df[df.backend == "simd"].variant
+    return v.iloc[0].upper() if len(v) else "SIMD"
+
+
 def roofline_points(df, size, ncpu):
     d = headline(df[(df["size"] == size) & df.backend.isin(["seq", "autovec", "simd", "omp"])], ncpu)
     d = d[d.op.isin(OPS)].copy()
@@ -303,7 +309,7 @@ def fig_roofline(df, ceil, size, ncpu, out):
     handles, labels = ax.get_legend_handles_labels()
     handles += [Line2D([], [], color=BACKEND_STYLE[b][0], marker="o", linestyle="")
                 for b in ["seq", "autovec", "simd", "omp"]]
-    labels += ["seq", "autovec", "simd (NEON)", f"omp static ({ncpu} threads)"]
+    labels += ["seq", "autovec", f"simd ({simd_isa(df)})", f"omp static ({ncpu} threads)"]
     handles += [Line2D([], [], color=INK2, marker=op_markers[o], linestyle="") for o in OPS]
     labels += OPS
     ax.legend(handles, labels, fontsize=8, ncols=2, loc="upper left")
@@ -325,7 +331,7 @@ def table_roofline(df, ceil, size, ncpu, path):
              "Attainable = min(peak, AI x bandwidth) for the backend's thread count; "
              "% = attained / attainable. Ridge point (peak / bandwidth): "
              f"{pk1 / bw1:.1f} ops/byte at 1 thread, {pkn / bwn:.1f} at {ncpu}. Sobel ops are mostly "
-             "integer (8 x int16 per NEON instruction) measured against a float peak, so simd can "
+             f"integer (int16 lanes in {simd_isa(df)}) measured against a float peak, so simd can "
              "exceed 100%.",
              "", f"| op | ops/px | bytes/px | AI | bound at 1 / {ncpu} threads | seq | simd | "
              f"omp {ncpu}t | omp effective GB/s |", "|---|---:|---:|---:|---|---:|---:|---:|---:|"]
