@@ -134,7 +134,7 @@ Test images are synthetic and deterministic, combining colour gradients, a check
 
 \section{Results}
 \subsection{Overall Comparison}
-Tables~\ref{tab:m5} and~\ref{tab:ryzen} summarize the CPU results and Fig.~\ref{fig:compare} plots those for the M5. OpenMP gives the highest speedup on most M5 operations. On the Ryzen, with only four physical cores, vectorization is stronger than threading. The MPI columns use the blocking variant; with overlap on the M5 the pipeline improved to 17.13 ms (2.96 times).
+Tables~\ref{tab:m5} and~\ref{tab:ryzen} summarize the CPU results and Fig.~\ref{fig:compare} plots those for the M5. Most M5 operations achieve the greatest speedup with OpenMP. Note that vectorization is stronger than threading on the Ryzen, where there are 4 physical cores. The blocking variant was used for the MPI columns, and the pipeline sped up to 17.13 ms (2.96 times) for the M5 with overlap.
 
 \begin{table*}[t]
 \caption{Median Time in ms (Speedup) on the Apple M5, $4096\times4096$}
@@ -179,9 +179,9 @@ fused & 581.14 & 157.22 (3.70) & 114.85 (5.06) & 257.75 (2.25) & 219.45 (2.48) \
 \end{figure}
 
 \subsection{Vectorization and Cache Locality}
-On the M5 the compiler already vectorizes sequential grayscale, so NEON adds nothing. Sobel benefits most from intrinsics (5.05 times with NEON, 6.63 with AVX2) because its arithmetic fits 16-bit lanes. Hand written code beats the auto-vectorizer on every stencil on both machines. Speedups over scalar code are larger on x86, where the baseline build is limited to SSE2.
+There is no need for NEON for grayscale on the M5, because this is already vectorized by the compiler. Sobel most benefits from intrinsics (5.05 with NEON, 6.63 with AVX2) as its arithmetic is 16-bit lanes friendly. On all stencils on both machines, the hand written code outperforms the auto-vectorizer. The speedups over scalar code are larger on x86 as the base build only supports SSE2.
 
-Separating the blur reduces \texttt{blur2d} time by a factor of 3.7 on the M5 and 6.3 on the Ryzen. Cache tiling, in contrast, does not help: tiled and naive \texttt{blur2d} take about the same time at $4096^2$ on both machines, and on the M5 tiling is slower at $16384^2$ (1566 ms against 1312 ms). Hardware counters on the Ryzen (Table~\ref{tab:perf}) show why. The five row window of the naive loop already stays in cache. Tiling raises the cache miss rate from 6.6\% to 20.4\% and executes 4.9 times as many branches. AVX2 reduces executed instructions by a factor of 3.1 to 4.4.
+The blur2d time is reduced by 3.7 times on the M5 and 6.3 times on the Ryzen by separating the blur. Tiled and naive \texttt{blur2d} are, however, about the same time at $4096^2$ on both machines, and at $16384^2$ tiled is slower (1566 ms compared to 1312 ms). Why is that, hardware counters (Table~\ref{tab:perf}) indicate. The 5 row window of the naive loop is already in the cache. The cache miss rate is increased from 6.6\% to 20.4\% and 4.9 times as many branches are executed when tiling. AVX2 is able to decrease executed instructions by 3.1 to 4.4 times.
 
 \begin{table}[t]
 \caption{Hardware Counters on the Ryzen, $4096\times4096$ (Whole Process)}
@@ -204,7 +204,7 @@ sobel, 8 threads & 8.21 & 1.16 & 5.13\% & 858 \\
 \end{table}
 
 \subsection{OpenMP Scaling and Scheduling}
-Fig.~\ref{fig:omp} shows strong scaling on the M5. Static scheduling follows the ideal line up to four threads, the number of performance cores, and then flattens or even regresses: pipeline time at $7680\times4320$ is 25.51 ms with 4 threads, 19.55 ms with 8 and 22.66 ms with 10. At 10 threads guided scheduling gives 15.81 ms and dynamic 17.12 ms. We attribute this to load imbalance, since static scheduling gives equal row counts to cores of unequal speed. Repeated runs of the 10 thread static case varied (18.19 ms in a separate sweep), so small differences between schedules should not be over-interpreted. On the homogeneous Ryzen cores the three schedules behave similarly up to four threads, with a modest gain from simultaneous multithreading beyond that; per thread IPC falls accordingly (Table~\ref{tab:perf}).
+Strong scaling on the M5 is good as shown in Fig.\ref{fig:omp}. Static scheduling follows the ideal line up to four threads, the number of performance cores, and then things get flatter or even worse: With 4 threads, the pipeline time is 25.51ms at $7680\times4320$; With 8 threads, 19.55ms; With 10 threads, 22.66ms. With 10 threads, guided scheduling runs in 15.81 ms, compared to 17.12 ms for dynamic scheduling. We believe this is due to load imbalance, as equal row counts are assigned to cores with different speed by static schedule. The 10 thread static case exhibited repeated runs, including 18.19 milliseconds in a separate sweep, so relative differences in schedules should be interpreted cautiously. The three schedules perform relatively identically up to four threads, and experience slightly higher gains from simultaneous multithreading after that on the homogeneous Ryzen cores, as shown in Table\ref{tab:perf} where the IPC decreases by a corresponding amount.
 
 \begin{figure*}[t]
 \centerline{\includegraphics[width=0.85\textwidth]{figs/omp_speedup.png}}
@@ -213,7 +213,7 @@ Fig.~\ref{fig:omp} shows strong scaling on the M5. Static scheduling follows the
 \end{figure*}
 
 \subsection{Synchronization and False Sharing}
-Fig.~\ref{fig:sync} shows the cost of counting bright pixels. At 10 threads on the M5, grayscale takes 0.8 to 0.9 ms without counting, 3.17 ms with a reduction, 6.78 ms with counters padded to 128 bytes, 88 ms with packed counters and 292 ms with one shared atomic counter. False sharing \cite{bolosky} therefore costs a factor of 13 although no data is logically shared. Padding to 64 bytes is not sufficient (11.84 ms), consistent with the 128 byte cache line of this processor. On the Ryzen, with 64 byte lines, packed counters are 3.0 to 3.2 times slower than counters padded to 64 bytes at 4 and 8 threads. The per pixel counters use relaxed atomic increments; with plain volatile stores the effect did not appear on the M5, possibly because stores are merged before reaching the cache, which we have not verified.
+The cost of counting bright pixels is illustrated in Fig.~\ref{fig:sync}. Grayscale requires 0.8 – 0.9 ms without counting, 3.17 ms with a reduction, 6.78 ms with counters padded to 128 bytes, 88 ms with packed counters and 292 ms with one shared atomic counter at 10 threads of M5. With no data logically shared, false sharing \cite{bolosky} is therefore a factor of 13. But padding to 64 bytes is not enough (11.84 ms) which is in line with this processor's memory line size of 128 bytes. With 64 byte lines, the packed counters are 3.0 to 3.2 times slower on the Ryzen than counters that are padded to 64 bytes at 4 and 8 threads. The effect of the relaxed atomic increments used for the per pixel counters is not present when using plain volatile stores, possibly because stores are coalesced prior to access to the cache, which we have not confirmed.
 
 \begin{figure}[t]
 \centerline{\includegraphics[width=\columnwidth]{figs/sync.png}}
@@ -230,15 +230,15 @@ Fig.~\ref{fig:mpi} breaks down MPI time at $7680\times4320$ on the M5. Compute h
 \label{fig:mpi}
 \end{figure*}
 
-Weak scaling of the pipeline with $4096\times1024$ pixels per worker shows the same trend. Efficiency $T_1/T_p$ at 4 workers is 86\% for OpenMP and 64\% for blocking MPI, falling to 48\% and 33\% at 10 workers as the efficiency cores are brought in.
+Similarly, the pipeline weak-scaling with $4096\times1024$ pixels/Worker is exhibiting the same behavior. OpenMP efficiency when the number of workers is 4 reaches 86\%, and drops to 48\% when the number of workers is 10, with the introduction of efficiency cores; with blocking MPI efficiency drops from 64\% to 33\% at 10 workers.
 
 \subsection{An Apparent Communication Anomaly}
-The pipeline with four ranks took 68.5 ms, of which 43.4 ms was reported as communication, which is slower than with two ranks (Fig.~\ref{fig:mpi}). The behaviour reproduced with both shared memory and TCP transports. Per rank timers showed that one rank spent 47.7 ms in Sobel while the others needed about 11 ms; they then waited in \texttt{MPI\_Gatherv}, and the wait was counted as communication.
+The pipeline with four ranks was found to take 68.5 ms of which 43.4 ms was reported as communication, which is slower than with two ranks (Fig.~\ref{fig:mpi}). The behaviour reproduced with both shared memory and TCP transports. Per rank timers revealed that one rank took 47.7 ms to execute Sobel, while the other ranks took approximately 11 ms; the other ranks waited in \texttt{MPI\_Gatherv} and the wait time was recorded as a communication time.
 
-A microbenchmark running sequential Sobel on a $7680\times1080$ block showed that run time depends on the distance between the input and output buffers. It was about 8.7 ms at most distances but rose to as much as 49 ms at multiples of 544 rows, and within one row of them. The size of the penalty varied with the multiple. A distance of 544 rows equals 255 pages of 16 KiB, and shifting the buffer by 64 bytes removed the slowdown. In the failing run the buffers were 1088 rows apart. We hypothesize a false memory dependence similar to 4K aliasing on x86, but could not confirm it because no hardware counters were available on macOS. The practical lesson holds regardless: time measured inside MPI calls includes load imbalance.
+A test of sequential Sobel on a $7680\times1080$ block was run to see how the distance between input and output buffers affects run time in a microbenchmark. It was approximately 8.7ms at all but at multiples of 544 rows and within 1 row of that, it was as high as 49ms. The size of the penalty varied with the multiple. The distance of 544 rows is 255 pages of 16 KiB, and the slowdown went away when shifting the buffer by 64 bytes. During the failing run the buffers were 1088 rows apart. No hardware counters were available on macOS, so we hypothesize that there is a false memory dependence as is seen with 4K aliasing on x86 however can't confirm this with hardware counters. The lesson in practice is: time spent within MPI calls includes load imbalance.
 
 \subsection{CUDA Variants}
-Moving the Gaussian weights from global to constant memory roughly halves \texttt{blur2d} kernel time (2.85 to 1.39 ms at $4096^2$). Shared memory tiling, however, made separable blur and Sobel 1.3 to 2.3 times slower at $4096^2$ and above. Table~\ref{tab:ncu} gives Nsight Compute measurements. Tiled and naive kernels read about the same amount of DRAM, because overlapping reads by neighbouring threads already hit in the L1 and L2 caches. Tiling saves nothing there but adds instructions to load the tile (1.6 to 2 times as many in total) and stalls at the barrier. No shared memory bank conflicts occurred. Only \texttt{blur2d}, with much higher reuse per pixel, benefits from tiling, and most of its gain over \texttt{naive} comes from constant memory.
+A change in the Gaussian weights from global memory to constant memory approximately halves the time for the kernel in \texttt{blur2d} (2.85 to 1.39 ms at $4096^2$). Separable blur and Sobel, however, were 1.3 to 2.3 times slower at $4096^2$ and up for shared memory tiling. The Nsight Compute measurements are shown in Table~\ref{tab:ncu}. Tiled and naive kernels read roughly the same amount of DRAM since the reads happen to overlap for neighbouring threads already in the L1/L2 caches. There is no benefit to tiling there except to add instructions to load a tile (1.6 to 2 times more in total) and to stall at the barrier. There were no conflicts with respect to the shared memory bank. Tiling only helps \texttt{blur2d} (with much higher reuse per pixel), and most of the performance improvement over \texttt{naive} is due to constant memory.
 
 \begin{table}[t]
 \caption{Nsight Compute Results on the T4, $4096\times4096$, $16\times16$ Blocks}
@@ -260,10 +260,10 @@ sobel tiled & 1.59 & 67 & 16\% & 98 \\
 \end{tabular}
 \end{table}
 
-A block shape of $32\times8$ was often the fastest, though not uniformly, and repeated runs varied by 10 to 30\%. The fused kernel showed no consistent advantage over three separate kernels: it was slower at $4096^2$ and $16384^2$ and faster at $7680\times4320$.
+The fastest (not always) was a $32\times8$ block, and the variation on repeated runs was at the level of 10 to 30\%. There was no consistent advantage to the fused kernel compared to three separate kernels—it was slower at $4096^2$ and $16384^2$ and faster at $7680\times4320$.
 
 \subsection{GPU Transfer Overhead}
-Table~\ref{tab:gpu} shows that CUDA kernel speedups of 9 to 25 times, excluding the fused case, shrink to between 0.3 and 6.9 times end to end. Grayscale on the GPU is slower than sequential CPU code once transfers are counted. At $16384^2$, transfers make up about 75 to 97\% of end to end time for all configurations that keep data on the device between stages, except OpenACC fused (Fig.~\ref{fig:gpu}).
+The speedups of the CUDA kernels from Table~\ref{tab:gpu} range from 9 to 25 times the sequential speed, except in the fused case, while end to end they are only 0.3 to 6.9 times. Grayscale on the GPU is not that fast as sequential CPU code when you take into account that the transfers have to be made. For all other configurations where data is kept on the device between stages, transfers represent approximately 75 to 97\% of the end to end time, except “OpenACC fused” (Fig.~\ref{fig:gpu}).
 
 \begin{table*}[t]
 \caption{GPU Time in ms (Speedup over M5 Sequential, Indicative), $4096\times4096$}
@@ -290,13 +290,13 @@ fused & 45.28 & 3.91 (11.6) & 18.53 (2.4) & 24.36 (1.9) & 39.18 (1.2) \\
 \label{fig:gpu}
 \end{figure}
 
-Page-locked host buffers raise bandwidth from about 4.6 to 12.4 GB/s towards the device and from 4.4 to 13.1 GB/s back, because they avoid an extra staging copy. In a separate session, end to end pipeline time fell from 17.50 to 7.96 ms at $4096^2$ and from 264 to 114 ms at $16384^2$, with unchanged kernel time. Transfers still took about 1.7 to 3 times as long as the pipeline kernels at $4096^2$ and above.
+The bandwidth to and from the device is increased from about 4.6 GB/s to 12.4 GB/s and from 4.4 GB/s back to 13.1 GB/s, with page-locked host buffers, since they eliminate an additional copy to the host buffer. In a separate session, end to end pipeline time fell from 17.50 to 7.96 ms at $4096^2$ and from 264 to 114 ms at $16384^2$, with unchanged kernel time. Even the pipeline kernels were about 1.7 to 3 times faster than the transfers at $4096^2$ and higher resolutions.
 
 \subsection{OpenACC}
-With plain \texttt{kernels} the compiler could not prove the loops independent. It generated serial GPU code, or parallelized only the inner weight loops of the blur, and ran about three to four orders of magnitude slower (for example 4227 ms against 0.36 ms for fused at $512^2$). Adding \texttt{independent} restored performance equal to \texttt{parallel loop}. Data management matters as much: the pipeline at $16384^2$ took 1006 ms when data moved at every stage, against about 266 ms with data resident on the device. Compute times are often close to CUDA, but the naive fused version, which recomputes all intermediates, needed 535 ms at $16384^2$ against 32 ms for the CUDA fused kernel.
+The compiler was unable to establish independence of the loops when the plain \texttt{kernels} were used. It was able to generate serial GPU code, or parallelized only the inner weight loops of the blur, and ran 3-4 orders of magnitude slower (e.g. 4227 ms vs 0.36 ms for fused at $512^2$). Adding the \texttt{independent} option returned the speed to be the same as \texttt{parallel loop}. Data management is just as important: the pipeline at $16384^2$ ran 1006 ms when data was being moved all the time, and around 266 ms when there was data on the device at every stage. Again, the naive fused version, which was redoing all the intermediate calculations, took 535 ms at $16384^2$ while CUDA took 32 ms.
 
 \subsection{Roofline Analysis}
-On the M5 we measured a triad bandwidth of 117 GB/s on one thread and 124 GB/s on ten, and a peak rate without fused multiply-add of 71 and 437 GFLOP/s. The ridge point therefore moves from 0.6 to 3.5 operations per byte. Table~\ref{tab:roof} and Fig.~\ref{fig:roof} apply a simple work model in which each buffer is read or written once.
+For the M5, we found a triad bandwidth of 117 GB/s on 1 thread and 124 GB/s on 10 threads, respectively, and a peak rate without fused multiply-add of 71 and 437 GFLOP/s. The ridge point is then shifted from 0.6 to 3.5 operations/byte. In Table~\ref{tab:roof} and Fig.~\ref{fig:roof}, a simple work model is used where each buffer is written or read only once.
 
 \begin{table}[t]
 \caption{Roofline Model and Attained Rate on the M5, $7680\times4320$}
@@ -323,7 +323,7 @@ fused & 46 & 4 & 19 (27) & 48 (67) & 80 (18) \\
 \label{fig:roof}
 \end{figure}
 
-Grayscale, separable blur and the pipeline are compute-bound on one core but memory-bound with all cores. Grayscale with ten threads reaches 72\% of the bandwidth roof. Fusing the pipeline raises arithmetic intensity from 2.9 to 11.5 operations per byte for the same arithmetic. Sobel exceeds 100\% of the attainable rate because its mostly 16-bit integer work is compared with a floating point peak. On the Ryzen, triad bandwidth was only about 10 GB/s and did not grow with threads; we do not report its arithmetic ceiling because that measurement was built without vector instructions.
+The pipeline is compute-bound on one CPU core and memory-bound on all cores, as are grayscale and separable blur. With 10 threads, Grayscale achieves 72\% of the bandwidth ceiling. The arithmetic intensity of the fused pipeline is 11.5 ops/byte compared to 2.9 ops/byte for the normal pipeline. Sobel is greater than 100\% of the attainable rate, since its basic working is mostly integer (16-bit) while the peak is floating point. The triad bandwidth is around 10 GB/s and, again, did not increase with the number of threads on the Ryzen; we are not including the arithmetic ceiling, as this was measured without the use of vector instructions.
 
 \section{Discussion and Limitations}
 The results suggest a simple order of work for such filters on a CPU: make the algorithm efficient (separability), let the compiler vectorize or write intrinsics for hot stencils, then add threads with a schedule suited to the cores. Combining threads with SIMD is the obvious next step but was not measured. Manual tiling should be justified by measurement, since hardware caches captured the available reuse in CPU \texttt{blur2d} and in GPU Sobel and separable blur. For GPUs, the decision to offload depends on transfer cost more than on kernel speed.
