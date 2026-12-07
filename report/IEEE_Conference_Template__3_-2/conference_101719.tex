@@ -45,25 +45,25 @@ parallel programming, SIMD, OpenMP, MPI, CUDA, OpenACC, image processing, roofli
 \end{IEEEkeywords}
 
 \section{Introduction}
-Processor performance now grows mainly through parallelism: wider vector units, more cores of differing speed, and massively threaded accelerators. Each form is exposed through its own programming model, and the models differ in the effort they demand and in the overheads they introduce. A programmer choosing among them needs to know not only which is fastest but why.
+Processor performance increasingly relies on parallel hardware: wider vector units, more cores, and lightweight threads on accelerators. These capabilities are exposed through different programming models, each with its own implementation costs and sources of overhead. It is therefore important to understand both the performance of a model and the reasons behind it.
 
-Image filtering is a convenient vehicle for this question. Each output pixel depends on a small neighbourhood of the input, so the work is largely independent, yet the filters differ in how much arithmetic they perform per byte of memory they touch. This exposes cache locality, memory bandwidth, synchronization, load balance and data transfer effects in code small enough to be implemented consistently many times.
+Image filtering provides a way to explore these differences. Much of the work can be performed independently because each output pixel is determined by a small neighbourhood of the input. At the same time, filters differ in the amount of computation and data movement required. They therefore provide a consistent workload for studying cache locality, memory bandwidth, synchronization, load balance, and transfer costs.
 
 This paper makes the following contributions:
 \begin{itemize}
-\item implementations of the same filters in six programming approaches, all validated bit for bit against one sequential reference;
-\item measurements on two CPU architectures and one GPU, covering image sizes from $512^2$ to $16384^2$, strong and weak scaling, and separate transfer and communication times;
-\item explanations backed by hardware counters, Nsight Compute profiles, a microbenchmark and a roofline model, including results that contradict common expectations about tiling and about measured communication time.
+\item We implement the same image filters using six parallel approaches and validate them against a sequential reference.
+\item We measure performance on two CPU architectures and one GPU for image sizes from $512\times512$ to $16384\times16384$, covering strong and weak scaling and reporting communication and transfer times separately.
+\item We use a roofline model, microbenchmarks, GPU profiles, and hardware counters to explain observed performance, including counter-intuitive results for tiling and measured communication costs.
 \end{itemize}
 
 \section{Background and Related Work}
-Amdahl bounded the speedup of a fixed problem by its serial fraction \cite{amdahl}, and Gustafson observed that problem size usually grows with the machine \cite{gustafson}. We report both fixed size (strong) and scaled size (weak) results. The roofline model \cite{roofline} relates attainable performance to arithmetic intensity, using measured memory bandwidth \cite{stream} and peak arithmetic rate.
+Amdahl's law bounds the speedup achievable for a fixed amount of work \cite{amdahl}. Gustafson's law considers how speedup changes as the problem size grows with the machine \cite{gustafson}. We investigate both cases through fixed-size (strong) and scaled-size (weak) experiments. The roofline model relates attainable performance to arithmetic intensity, using measured memory bandwidth \cite{roofline,stream}.
 
-OpenMP expresses shared memory parallelism through directives \cite{openmp}, MPI provides explicit message passing \cite{mpi}, CUDA exposes the GPU thread and memory hierarchy \cite{cuda}, and OpenACC offers directive based accelerator offload \cite{openacc}. Memeti et al.\ compared OpenMP, OpenACC, OpenCL and CUDA in terms of programming productivity, performance and energy on standard benchmark suites \cite{memeti}. Maleki et al.\ showed that production compilers differ considerably in their ability to vectorize loops \cite{maleki}.
+OpenMP provides shared-memory parallelism through directives \cite{openmp}, while MPI supports explicit message passing between processes \cite{mpi}. CUDA exposes GPU threads and the device memory hierarchy \cite{cuda}, and OpenACC provides directives for device offloading \cite{openacc}. Previous work has analyzed the productivity, performance, and energy use of models such as OpenMP, OpenACC, OpenCL, and CUDA \cite{memeti}. Compiler vectorization also depends on the compiler and the structure of the loops \cite{maleki}.
 
-Stencil optimization has been studied extensively. Datta et al.\ auto-tuned stencil kernels across several multicore processors and a GPU \cite{datta}, and the Halide system separates an image processing algorithm from its schedule to trade off locality, parallelism and recomputation \cite{halide}. Libraries such as OpenCV provide GPU accelerated vision primitives \cite{opencv}.
+Stencil optimization has been studied on multicore CPUs and GPUs, including through autotuning \cite{datta}. Halide separates an image-processing algorithm from its execution schedule, enabling trade-offs among locality, parallelism, and recomputation \cite{halide}. Image-processing libraries such as OpenCV also provide GPU-accelerated operations \cite{opencv}.
 
-Claims of very large GPU speedups have been questioned. Lee et al.\ found a much narrower gap once CPU code was also optimized \cite{lee}, and Gregg and Hazelwood showed that GPU results are misleading when the cost of moving data is omitted \cite{gregg}. We follow both points by reporting optimized CPU variants and end to end GPU time. Unlike broad benchmark suite comparisons, this study keeps the computation fixed and small, which allows each difference to be traced to a mechanism.
+GPU speedup comparisons can be misleading when the CPU implementation is unoptimized or data-transfer time is excluded. Lee et al. found that optimized CPU code can reduce the reported performance gap between CPUs and GPUs \cite{lee}, while Gregg and Hazelwood explained how excluding data movement can skew GPU performance results \cite{gregg}. Accordingly, we include optimized CPU variants and report GPU end-to-end times alongside kernel times. The algorithms themselves are not the focus of this study; we focus on the mechanisms that explain performance differences.
 
 \section{Filters and Implementations}
 \subsection{Filter Specification}
@@ -113,7 +113,7 @@ OpenACC & 351 & 100 & 22 \\
 \end{table}
 
 \section{Experimental Setup}
-Table~\ref{tab:machines} lists the test systems. Raw times are compared only within one machine, and speedup is relative to the sequential version on that machine. The exception is the GPU, which is compared with the M5; those speedups are indicative only.
+We use three systems, summarized in Table~\ref{tab:machines}. CPU speedups are measured relative to the sequential implementation on the same machine. GPU comparisons use the Apple M5 sequential implementation as the reference and are therefore indicative only; raw execution times are not compared across machines.
 
 \begin{table}[t]
 \caption{Test Systems}
@@ -130,7 +130,7 @@ T4 & NVIDIA Tesla T4, 15 GB, Google Colab, CUDA 13.0, NVIDIA HPC SDK 26.11 \\
 \end{tabular}
 \end{table}
 
-Test images are synthetic and deterministic, combining colour gradients, a checkerboard, a disc and low amplitude noise. Sizes are $512^2$, $1024^2$, $2048^2$, $4096^2$, $7680\times4320$ and $16384^2$ (MPI: $1024^2$ to $7680\times4320$). Each measurement uses two warm-up runs followed by ten timed repetitions, and we report the median. Only the compute region is timed, except that MPI includes scatter and gather. GPU transfer and compute times are recorded separately. Every benchmark run was validated, and unit tests cover nine small and irregular image sizes; the maximum absolute pixel difference from the reference was zero in every case.
+Inputs are deterministic synthetic images combining low-amplitude noise, a disc, a checkerboard, and color gradients. Image sizes range from $512^2$ to $16384^2$; MPI experiments cover sizes from $1024^2$ to $7680\times4320$. Each measurement follows two warm-up runs and ten timed repetitions, with the median reported. MPI timings include scatter and gather, while GPU transfer and compute times are recorded separately. Every benchmark run was compared with the sequential reference, and the maximum absolute pixel difference was zero. Unit tests also cover nine small and irregular image sizes.
 
 \section{Results}
 \subsection{Overall Comparison}
@@ -326,15 +326,15 @@ fused & 46 & 4 & 19 (27) & 48 (67) & 80 (18) \\
 The pipeline is compute-bound on one CPU core and memory-bound on all cores, as are grayscale and separable blur. With 10 threads, Grayscale achieves 72\% of the bandwidth ceiling. The arithmetic intensity of the fused pipeline is 11.5 ops/byte compared to 2.9 ops/byte for the normal pipeline. Sobel is greater than 100\% of the attainable rate, since its basic working is mostly integer (16-bit) while the peak is floating point. The triad bandwidth is around 10 GB/s and, again, did not increase with the number of threads on the Ryzen; we are not including the arithmetic ceiling, as this was measured without the use of vector instructions.
 
 \section{Discussion and Limitations}
-The results suggest a simple order of work for such filters on a CPU: make the algorithm efficient (separability), let the compiler vectorize or write intrinsics for hot stencils, then add threads with a schedule suited to the cores. Combining threads with SIMD is the obvious next step but was not measured. Manual tiling should be justified by measurement, since hardware caches captured the available reuse in CPU \texttt{blur2d} and in GPU Sobel and separable blur. For GPUs, the decision to offload depends on transfer cost more than on kernel speed.
+The results suggest one possible order for optimizing these CPU filters: reduce algorithmic work where possible, use compiler vectorization or intrinsics for the main stencils, and then add threads with a schedule suited to the CPU. SIMD and multithreading are natural complements, but their combination was not measured in this study. Tiling should be evaluated for each workload: hardware caches already captured substantial reuse, and manual tiling did not improve CPU \texttt{blur2d} or the tested GPU Sobel and separable-blur kernels. Transfer costs can affect the end-to-end benefit of GPU workloads, even when kernel speedup is high.
 
-Several limitations apply. GPU and CPU results come from different machines. Laptop CPUs and a shared cloud GPU introduce clock, thermal and virtualization noise; identical configurations differed by up to about 25\% between sweeps on the M5. The Ryzen measurements under WSL2 were considerably noisier, contain outliers and are unusually slow in sequential code, so they support relative comparisons only with caution. MPI was run on a single node, the multicore OpenACC target was not benchmarked, no counters were collected on macOS, and the images were synthetic.
+These measurements have several limitations. CPU and GPU results come from different machines and do not represent controlled device-to-device comparisons. Repeated configurations varied by up to about 25\% on the M5, with greater variation in some Ryzen and Colab runs, due to laptop clock and thermal behavior and use of a shared cloud GPU. Ryzen results should therefore be interpreted as within-machine relative comparisons. MPI was tested on one node, hardware counters were unavailable on macOS, and multicore OpenACC was not benchmarked. The inputs are synthetic, so performance may differ for natural images and other workloads.
 
 \section{Conclusion}
 Three image filters were implemented and applied using six parallel programming methods that produce identical results, and were measured on two CPUs and a GPU. On the CPUs, SIMD and OpenMP increased the speed of the pipeline by 2.6 to 4.8 times. Scheduling on heterogeneous cores and the placement of per-thread data had large, measurable effects. MPI incurred overhead for data distribution on a single node and primarily benefited compute-heavy stencils. CUDA and OpenACC provided the fastest kernels, while data transfers determined the end-to-end gain. Several expected optimizations did not help, and measurement was needed to discover why. Future work includes combining threads with SIMD, multi-node MPI, keeping images resident on the GPU across a stream, using larger filter radii to determine where tiling makes sense, and counter-based verification of the buffer placement impact.
 
 \section*{Acknowledgment}
-This work was carried out as the Experiential Learning component of the course Parallel Architecture and GPU Programming (CS372IA) at RV College of Engineering. The source code and raw measurements are available at \url{https://github.com/manishtandurkar/parallel-image-processing}.
+This work was carried out as part of the Experiential Learning coursework for Parallel Architecture and GPU Programming (CS372IA) at RV College of Engineering. The source code and raw measurements are available at \url{https://github.com/manishtandurkar/parallel-image-processing}.
 
 \begin{thebibliography}{00}
 \bibitem{amdahl} G. M. Amdahl, ``Validity of the single processor approach to achieving large scale computing capabilities,'' in Proc. AFIPS Spring Joint Computer Conf., vol. 30, 1967, pp. 483--485.
