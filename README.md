@@ -213,3 +213,20 @@ coding conventions.
 
 Two-person team: Person A (Mac M5) owns the core library, `seq`, NEON, OpenMP, and plotting; Person B
 (WSL x86) owns AVX2, MPI, CUDA, and OpenACC.
+
+## Paper rewrite split
+
+File: [`report/IEEE_Conference_Template__3_-2/conference_101719.tex`](report/IEEE_Conference_Template__3_-2/conference_101719.tex)
+
+| Person | Sections | Words of text |
+|---|---|---|
+| Manish Tandurkar | V. Results | about 1,450 |
+| Nikhil N Bharadwaj | Abstract; III. Filters and Implementations; VII. Conclusion | about 850 |
+| Manish H Parashar | I. Introduction (including the bullet points); II. Background and Related Work; IV. Experimental Setup; VI. Discussion and Limitations; Acknowledgment | about 850 |
+
+- Rewrite only paragraphs and bullet points, not table or figure code.
+- Keep numbers, `\cite{}`, `\ref{}` and `\label{}` as they are.
+- Keep hedges such as "we hypothesize", "about" and "indicative only".
+- Nikhil writes the abstract and conclusion last.
+- Manish H checks the related-work descriptions against the actual papers.
+- Pull before editing and push in turns, since everyone edits the same file.
